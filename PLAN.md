@@ -69,10 +69,13 @@ fails an entry whose summary opens with its own date or with the publisher.
 
 A source link reads as the page's own title, not as the publisher, because two
 links to the same provider would otherwise read the same and a reader could not
-tell them apart. When the title already names the publisher the publisher is
-dropped; otherwise it follows the title in brackets. `tools/source_label.mjs`
-derives it, and the validator fails an entry where two sources would read the
-same or one would read as the publisher alone.
+tell them apart. When every source on an entry comes from one publisher, the
+header already names it and the publisher is dropped from all the labels; the
+titles are what tell them apart. When the sources span publishers, the publisher
+follows the title in brackets, unless the title already names it.
+`tools/source_label.mjs` derives the labels, and the validator fails an entry
+where two sources would read the same, one would have no text, or one would read
+as the publisher alone.
 
 ## Severity, in semver's shape
 

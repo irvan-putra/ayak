@@ -2,7 +2,7 @@
 // data/entry.schema.json. No dependencies: run `node tools/validate.mjs`.
 
 import { readdirSync, readFileSync } from "node:fs";
-import { sourceLabel } from "./source_label.mjs";
+import { sourceLabels } from "./source_label.mjs";
 
 const DIR = new URL("../data/entries/", import.meta.url);
 
@@ -135,19 +135,20 @@ for (const file of files) {
     }
   });
 
-  // A source link reads as its page's own title. Two links that read the same,
-  // or one that reads as the publisher alone, cannot be told apart on the card.
+  // A source link reads as its page's own title, and the publisher is dropped
+  // when every source on the entry shares one. Two links that read the same, or
+  // one that reads as the publisher alone, cannot be told apart on the card.
   if (Array.isArray(entry.sources) && entry.sources.length > 0) {
-    const labels = entry.sources.filter((s) => s && typeof s === "object").map(sourceLabel);
+    const labels = sourceLabels(entry.sources);
     const seen = new Set();
     for (const text of labels) {
+      if (!text) fail(where, "a source link would have no text");
       if (seen.has(text)) fail(where, `two source links would read the same: "${text}"`);
       seen.add(text);
     }
-    for (const source of entry.sources) {
-      if (source && typeof source === "object" && sourceLabel(source) === String(source.publisher ?? "").trim()) {
-        fail(where, "a source link would read as its publisher alone");
-      }
+    for (const [i, source] of entry.sources.entries()) {
+      const publisher = String(source?.publisher ?? "").trim();
+      if (publisher && labels[i] === publisher) fail(where, "a source link would read as its publisher alone");
     }
   }
 

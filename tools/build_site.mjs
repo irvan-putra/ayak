@@ -11,7 +11,7 @@
 // written into the query string so a filtered view can be linked.
 
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { sourceLabel } from "./source_label.mjs";
+import { sourceLabels } from "./source_label.mjs";
 
 const ROOT = new URL("../", import.meta.url);
 const OUT = new URL("../_site/", import.meta.url);
@@ -76,10 +76,12 @@ const itemTitle = (entry) =>
     : `${entry.provider_name}: ${entry.title}`;
 
 // Each link carries its own page's title, so two sources never read the same.
-const sourceLinks = (entry) =>
-  entry.sources
-    .map((s) => `<a href="${esc(s.url)}" rel="noreferrer">${esc(sourceLabel(s))}</a>`)
+const sourceLinks = (entry) => {
+  const labels = sourceLabels(entry.sources);
+  return entry.sources
+    .map((s, i) => `<a href="${esc(s.url)}" rel="noreferrer">${esc(labels[i])}</a>`)
     .join(", ");
+};
 
 // One list, no section split: a change announced for next year sits among the
 // ones already in force, and every entry says both dates the same way, whether
