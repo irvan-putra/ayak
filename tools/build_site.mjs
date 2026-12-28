@@ -70,6 +70,14 @@ const stampParts = Object.fromEntries(
 );
 const builtStamp = `${stampParts.day} ${stampParts.month} ${stampParts.year} ${stampParts.hour}:${stampParts.minute} WIB`;
 
+// What a reader needs is when the log was last checked against the providers, not
+// when the page was rebuilt: a push that carries no new entry would otherwise make
+// the page look fresher than its sweep. The build time stays as a tooltip.
+const watchlist = JSON.parse(readFileSync(new URL("data/watchlist.json", ROOT), "utf8"));
+const swept = watchlist.last_reviewed;
+const sweptLabel = label(swept);
+const builtTitle = `Page built ${builtStamp}. Last full sweep of the ${watchlist.pages.length} watched pages: ${sweptLabel}.`;
+
 const categories = [
   { value: "rate-limit", label: "rate limits" },
   { value: "pricing-tier", label: "pricing" },
@@ -240,7 +248,7 @@ const html = `<!doctype html>
   <body>
     <main>
       <h1 class="sr-only">${esc(siteTitle)} - ${esc(description)}</h1>
-      <p class="updated">Last updated <time datetime="${builtAt.toISOString()}">${esc(builtStamp)}</time></p>
+      <p class="updated" title="${esc(builtTitle)}">Log last checked <time datetime="${esc(swept)}">${esc(sweptLabel)}</time></p>
 
       <form class="filters" id="filters">
 ${checkGroup("direction-checks", "Direction", directions)}

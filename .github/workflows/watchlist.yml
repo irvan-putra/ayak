@@ -27,3 +27,7 @@ jobs:
       # without waiting for the next push.
       - name: No entry has gone stale
         run: node tools/validate.mjs
+      # The number that makes a skipped sweep visible: days since the full pass,
+      # and days since each page was read, printed into the run's summary.
+      - name: Days since each page was read
+        run: node tools/watchlist_summary.mjs >> "$GITHUB_STEP_SUMMARY"

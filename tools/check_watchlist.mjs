@@ -6,8 +6,9 @@
 //   node tools/check_watchlist.mjs --offline  structure only, no network
 //   node tools/check_watchlist.mjs --json     machine-readable result
 //
-// It proves the URLs resolve. It says nothing about whether a person read them:
-// `last_read` is only moved when a sweep is actually done.
+// It proves the URLs resolve, and it fails when a page has not been read for
+// longer than STALE_DAYS: a warning nobody is forced to read is the same as no
+// check. `last_read` is only moved when a sweep is actually done.
 
 import { readFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -69,7 +70,7 @@ async function main() {
     if (isDate(p.last_read)) {
       const age = daysSince(p.last_read);
       if (age < 0) fail(`${where}: last_read ${p.last_read} is in the future`);
-      else if (age > STALE_DAYS) warn(`${p.id}: last read ${age} days ago`);
+      else if (age > STALE_DAYS) fail(`${p.id}: last read ${age} days ago, past the ${STALE_DAYS}-day limit`);
     }
     if (typeof p.look_for === "string" && p.look_for.length < 20) warn(`${p.id}: look_for is too vague to act on`);
   });

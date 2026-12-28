@@ -204,14 +204,17 @@ so freshness is checked rather than assumed:
   or `replaced`, so the log never implies a date that has already gone by.
 - That check also runs in `.github/workflows/watchlist.yml`, weekly, so a quiet
   week still surfaces a stale entry without waiting for a push.
-- `tools/check_watchlist.mjs` warns when a watched page has not been read in 21
-  days. A warning does not fail the job, so a skipped sweep shows as a yellow
-  run rather than a red one; `last_reviewed` on the watchlist is the record of
-  the last full pass.
+- `tools/check_watchlist.mjs` fails when a watched page has not been read in 21
+  days, so a week without a sweep turns the weekly run red rather than yellow. A
+  warning nobody is forced to read is the same as no check.
+- `tools/watchlist_summary.mjs` prints days since the full pass and days since
+  each page was read into the weekly run's job summary, so the number is visible
+  without opening the file.
 
-What no check settles: whether a provider changed its terms without an entry
-being added. That needs the weekly read of the 28 pages, and it is the one part
-of the log that depends on a person doing it.
+What no check settles, and no detector is invented for: whether a provider
+changed its terms without an entry being added. That needs the weekly read of the
+28 pages, and it is the one part of the log that depends on a person doing it.
+The 21-day failure is what makes that read happen on time.
 
 ## The site, the feeds and the address
 
@@ -230,11 +233,12 @@ the publish.
 - One list, no sections: a change announced for next year sits among the ones
   already in force, and every entry says both dates the same way, "Known from X"
   and "takes effect on Y".
-- A last-updated line sits at the top of the page, above the filters: "Last
-  updated 28 Dec 2026 14:36 WIB". It is stamped by the build from its own clock
-  in Asia/Jakarta, not typed in, so it cannot go stale, and it answers the
-  question a reader has - how fresh is this page - rather than when the newest
-  entry landed.
+- The line at the top of the page, above the filters, says when the log was last
+  checked against the providers: "Log last checked 28 Dec 2026", read from
+  `last_reviewed` in `data/watchlist.json`. It is the sweep's date, not the
+  build's, because a push carrying no new entry would otherwise make the page look
+  fresher than it is. The build time rides along as a tooltip, for anyone who
+  wants to know when the page itself was rendered.
 - The sort covers both dates in both directions, and severity in both directions.
   Its internal query values keep the older `announced-` prefix so links shared
   before the wording change still resolve.
