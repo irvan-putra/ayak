@@ -149,7 +149,7 @@ const html = `<!doctype html>
       }
       .chip input:checked + span { background: #176b60; border-color: #176b60; color: #fff; }
       .chip input:focus-visible + span { outline: 2px solid #176b60; outline-offset: 2px; }
-      .sort { margin-left: auto; font: inherit; font-size: 0.7rem; padding: 3px 4px; border: 1px solid #d8d2cb; border-radius: 7px; background: #fff; min-height: 28px; color: #3a3532; }
+      .sort { flex: 1 1 0; min-width: 0; max-width: 210px; margin-left: 6px; font: inherit; font-size: 0.7rem; padding: 3px 4px; border: 1px solid #d8d2cb; border-radius: 7px; background: #fff; min-height: 28px; color: #3a3532; }
       .foot { display: flex; align-items: center; gap: 8px; min-height: 40px; }
       .foot .state { flex: 1 1 auto; margin: 0; font-size: 0.7rem; line-height: 1.3; color: #6b6562; }
       .foot .state a { color: #176b60; }
@@ -275,9 +275,10 @@ ${inForce.map(entryHtml).join("\n")}
         const sortWords = {
           date: "newest first",
           "date-asc": "oldest first",
-          severity: "most severe first",
-          "severity-asc": "least severe first",
+          severity: "most severe",
+          "severity-asc": "least severe",
         };
+        const sortNoteText = (word) => (word.endsWith("first") ? word : word + " first");
         const severityRank = { major: 0, minor: 1, patch: 2 };
 
         const boxes = (group) => [...groups[group].querySelectorAll("input")];
@@ -352,16 +353,20 @@ ${inForce.map(entryHtml).join("\n")}
           const providers = names("provider");
           const cats = names("category");
           const sevs = names("severity");
-          if (providers.length) parts.push("from " + listWords(providers));
-          if (cats.length) parts.push("showing " + listWords(cats));
-          if (sevs.length) parts.push("at " + listWords(sevs));
+          if (providers.length) parts.push(providers.join(", "));
+          if (cats.length) parts.push(cats.join(", "));
+          if (sevs.length) parts.push(sevs.join(", "));
           if (silent.checked) parts.push("silent only");
-          const count = shown === total ? total + " entries" : shown + " of " + total + " entries";
-          // The header block is gone, so the line carries what it said too: the
-          // count, the order, the filters, and that every entry has a source.
-          state.textContent =
-            count + ", " + sortWords[sort.value] + (parts.length ? ", " + parts.join(", ") : "") + " \u00b7 every entry links a source.";
-          sortNote.textContent = sortWords[sort.value];
+          const count = shown === total ? total + " entries" : shown + "/" + total;
+          // The header block is gone, so this line carries what it said: the count,
+          // the order, the filters, and that every entry has a source. Short words,
+          // because it shares the bottom row with the silent chip and Clear.
+          const bits = [count, sortWords[sort.value]];
+          if (parts.length) bits.push(parts.join(", "));
+          bits.push("sources linked");
+          // Break at the separators only, never inside a clause.
+          state.textContent = bits.map((bit) => bit.replace(/ /g, "\u00a0")).join(" \u00b7 ");
+          sortNote.textContent = sortNoteText(sortWords[sort.value]);
 
           // The announced list keeps its own order: soonest deadline first.
           sortSection(sections.inForce);
