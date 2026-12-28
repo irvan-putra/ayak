@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-14-cerebras-inkling-2-small-rate-limits",
+  "date": "2026-12-14",
+  "announced": null,
+  "status": "done",
+  "provider": "cerebras",
+  "provider_name": "Cerebras",
+  "category": "rate-limit",
+  "direction": "up",
+  "title": "Cerebras raises the pay-as-you-go rate limits for Inkling 2 Small",
+  "summary": "Cerebras raised the Pay as You Go limits for Inkling 2 Small to 750 requests per minute, 150K uncached tokens per minute and 750K total tokens per minute. The Free Trial limits were left alone, so the increase reaches paying developers only.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://inference-docs.cerebras.ai/support/change-log",
+      "kind": "official-changelog",
+      "publisher": "Cerebras",
+      "title": "Change Log, 14 December 2026",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://inference-docs.cerebras.ai/support/rate-limits",
+      "kind": "official-docs",
+      "publisher": "Cerebras",
+      "title": "Rate limits",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "inkling-2-small",
+    "rate-limits"
+  ]
+}

@@ -1,16 +1,44 @@
 # ayak
 
-A zero-backend, GitHub Pages-hosted timeline tracking breaking changes across AI
-providers: rate limits, pricing and credits, model deprecations, and policy resets.
+A zero-backend, GitHub Pages-hosted timeline tracking changes across AI providers
+in both directions: limits cut and limits raised, prices raised and prices cut,
+models retired and models restored, credits pulled and credits granted.
 
 Live: https://vanipy.com/ayak/ · [RSS](https://vanipy.com/ayak/rss.xml) · [JSON feed](https://vanipy.com/ayak/feed.json)
 
 ## Categories
 
-- **rate-limit** - RPM/TPM/RPD cuts, rolling windows, throttling.
-- **pricing-tier** - free tier removals, credit expirations, price hikes.
-- **model-feature** - deprecations, silent downgrades, context and feature caps.
-- **policy-tos** - regional blocks, data and retention policy changes.
+- **rate-limit** - RPM/TPM/RPD cuts, rolling windows, throttling, and limits raised.
+- **pricing-tier** - free tier removals, credit expirations, price hikes, and price
+  cuts, credits granted or included usage raised.
+- **model-feature** - deprecations, silent downgrades, context and feature caps,
+  and a feature or model brought back.
+- **policy-tos** - regional blocks, data and retention policy changes, and a
+  restriction lifted.
+
+## Direction and severity
+
+Every entry carries a `direction`, `up` or `down`, stored in its file. It is the
+reader's direction: a quota raised is up, a price cut is up, a model retired is
+down.
+
+Severity borrows semver's three levels and asks the same question in both
+directions: how far did the ground move under a working integration?
+
+- **major** - downward: it stops working until code or config changes, and a
+  shutdown, retirement or removal is major on its own even when requests
+  auto-route. Upward: the terms move for most people, such as a price cut of 20%
+  or more across a model line, limits raised at every tier, or a retired model
+  brought back.
+- **minor** - it keeps working, but the model, allowance, price or data handling
+  changes under it; upward, the gain is real but bounded, such as one model's
+  limits raised or one plan's included usage increased.
+- **patch** - it lands on new projects, previews or a narrow feature, so a running
+  integration sees nothing; upward, it arrives with a new model or preview, and
+  a project that changes nothing keeps paying what it paid before.
+
+A big raise and a big cut both read **major**. Severity measures distance, not
+sign.
 
 ## Accepted sources
 
@@ -28,7 +56,8 @@ Live: https://vanipy.com/ayak/ · [RSS](https://vanipy.com/ayak/rss.xml) · [JSO
 
 ## Data
 
-- `data/entries/` - the log, one small file per change, named by its id.
+- `data/entries/` - the log, one small file per change, named by its id, with its
+  `direction` stored in the file.
 - `data/entry.schema.json` - the fields and the values they take.
 - `data/watchlist.json` - the pages the weekly sweep reads, with their URLs and
   the day each was last read.

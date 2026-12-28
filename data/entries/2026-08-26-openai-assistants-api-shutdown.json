@@ -6,6 +6,7 @@
   "provider": "openai",
   "provider_name": "OpenAI",
   "category": "model-feature",
+  "direction": "down",
   "title": "OpenAI shuts down the Assistants API",
   "summary": "The Assistants API shut down on 26 August 2026, a year after the notice. OpenAI points at the Responses API and the Conversations API, with a migration guide. The notice followed the release of the Responses API in March 2025.",
   "severity": "major",

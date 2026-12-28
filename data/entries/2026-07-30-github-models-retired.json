@@ -6,6 +6,7 @@
   "provider": "github",
   "provider_name": "GitHub",
   "category": "model-feature",
+  "direction": "down",
   "title": "GitHub Models is retired",
   "summary": "GitHub retired GitHub Models on 30 July 2026: the playground, model catalog, inference API and bring-your-own-key access are gone for every customer, including existing customers with active usage. Microsoft Foundry is the suggested replacement for model access.",
   "severity": "major",

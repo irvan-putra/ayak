@@ -6,6 +6,7 @@
   "provider": "cerebras",
   "provider_name": "Cerebras",
   "category": "model-feature",
+  "direction": "down",
   "title": "gemma-4-31b leaves Cerebras public endpoints",
   "summary": "From 3 September 2026 gemma-4-31b is no longer available on Cerebras public endpoints. qwen-3.8-27b is the suggested replacement, and Dedicated Endpoints keep Gemma 4 31B for customers who set one up.",
   "severity": "major",

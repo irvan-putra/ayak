@@ -6,6 +6,7 @@
   "provider": "google",
   "provider_name": "Google",
   "category": "model-feature",
+  "direction": "down",
   "title": "gemini-2.5-pro and gemini-2.5-flash shut down and start routing to newer models",
   "summary": "The Gemini API shut down gemini-2.5-pro and gemini-2.5-flash on 1 December 2026. Requests to those model IDs are routed automatically to gemini-3.8-flash and gemini-3.5-flash-lite at those models' rates, so a working integration changes model, price and behaviour without a code change. Google's migration guides list the breaking API changes.",
   "severity": "major",

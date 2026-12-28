@@ -1,0 +1,40 @@
+{
+  "id": "2026-04-27-deepseek-cache-hit-prices-cut-to-a-tenth",
+  "date": "2026-04-27",
+  "announced": null,
+  "status": "done",
+  "provider": "deepseek",
+  "provider_name": "DeepSeek",
+  "category": "pricing-tier",
+  "direction": "up",
+  "title": "DeepSeek cuts cache-hit input prices to a tenth and discounts V4 Pro 75%",
+  "summary": "DeepSeek cut the price of input cache hits across its whole API to one-tenth of what it was, and put a 75% discount on its newly released DeepSeek-V4-Pro until 5 May 2026. Reuters reported both from the company's post on X, and the discount was the opening move in a price fight with the other Chinese model providers.",
+  "severity": "major",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://www.reuters.com/world/china/chinas-deepseek-slashes-prices-new-ai-model-2026-04-27/",
+      "kind": "journalist",
+      "publisher": "Reuters",
+      "title": "China's DeepSeek slashes prices for new AI model",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "kind": "official-docs",
+      "publisher": "DeepSeek",
+      "title": "Models and pricing",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "deepseek-v4-pro",
+    "cache-hit",
+    "api"
+  ]
+}

@@ -6,6 +6,7 @@
   "provider": "github",
   "provider_name": "GitHub",
   "category": "rate-limit",
+  "direction": "down",
   "title": "GitHub Copilot individual plans get tighter usage limits and paused signups",
   "summary": "GitHub paused new signups for Copilot Student, Pro and Pro+ on 20 April 2026, tightened usage limits on individual plans (Pro+ keeps more than 5x Pro's limits), and removed Opus models from Pro while Opus 4.7 stayed on Pro+. Existing users can still move between plans, and refunds were offered until 20 May.",
   "severity": "minor",

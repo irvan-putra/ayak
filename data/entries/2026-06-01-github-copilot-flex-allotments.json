@@ -1,0 +1,40 @@
+{
+  "id": "2026-06-01-github-copilot-flex-allotments",
+  "date": "2026-06-01",
+  "announced": "2026-05-12",
+  "status": "done",
+  "provider": "github",
+  "provider_name": "GitHub",
+  "category": "pricing-tier",
+  "direction": "up",
+  "title": "Copilot Pro and Pro+ add a flex allotment on top of the base credits",
+  "summary": "When GitHub moved Copilot to usage-based billing on 1 June 2026, it answered the question of whether the included usage would stretch far enough by adding a flex allotment: variable extra usage on top of the base credits, which are matched one to one with the subscription price. Pro and Pro+ therefore include more total usage at the same price than the original announcement set out, and a new Max plan was added above them.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://blog.github.com/news-insights/company-news/github-copilot-individual-plans-introducing-flex-allotments-in-pro-and-pro-and-a-new-max-plan/",
+      "kind": "official-blog",
+      "publisher": "GitHub",
+      "title": "GitHub Copilot individual plans: Introducing flex allotments in Pro and Pro+, and a new Max plan",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing",
+      "kind": "official-docs",
+      "publisher": "GitHub",
+      "title": "What changed with Copilot billing",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "copilot",
+    "flex-allotment",
+    "plans"
+  ]
+}

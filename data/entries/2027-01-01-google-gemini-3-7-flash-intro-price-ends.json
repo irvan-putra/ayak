@@ -6,6 +6,7 @@
   "provider": "google",
   "provider_name": "Google",
   "category": "pricing-tier",
+  "direction": "down",
   "title": "Gemini 3.7 Flash introductory pricing ends on 31 December 2026",
   "summary": "Gemini 3.7 Flash launched on 13 August 2026 at an introductory price that Google set to run through 31 December 2026. An app left on the model keeps working and pays the standard rate from 1 January 2027, so the bill can change with no code change.",
   "severity": "minor",

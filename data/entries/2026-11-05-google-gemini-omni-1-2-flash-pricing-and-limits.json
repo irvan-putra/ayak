@@ -1,0 +1,40 @@
+{
+  "id": "2026-11-05-google-gemini-omni-1-2-flash-pricing-and-limits",
+  "date": "2026-11-05",
+  "announced": null,
+  "status": "done",
+  "provider": "google",
+  "provider_name": "Google",
+  "category": "pricing-tier",
+  "direction": "up",
+  "title": "Gemini Omni 1.2 Flash arrives with 30% cheaper video output and doubled limits",
+  "summary": "Gemini Omni 1.2 Flash reached general availability with video output priced 30% lower at $12.00 per million tokens, and with the paid-tier rate limits doubled. It also extends generation to 15-second clips and improves character consistency across up to six reference images. Projects that stay on the older model see nothing until they move.",
+  "severity": "patch",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "kind": "official-changelog",
+      "publisher": "Google",
+      "title": "Gemini API release notes, 5 November 2026",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "kind": "official-docs",
+      "publisher": "Google",
+      "title": "Gemini Developer API pricing",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "gemini-omni-1.2-flash",
+    "video",
+    "rate-limits"
+  ]
+}

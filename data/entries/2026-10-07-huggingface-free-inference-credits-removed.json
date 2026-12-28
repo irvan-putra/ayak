@@ -6,6 +6,7 @@
   "provider": "huggingface",
   "provider_name": "Hugging Face",
   "category": "pricing-tier",
+  "direction": "down",
   "title": "Hugging Face free accounts lose the monthly Inference Providers credit",
   "summary": "Free Hugging Face accounts no longer receive included monthly Inference Providers credits: the pricing table moved Free Users from $0.10 to None, and free users now buy credits or upgrade to PRO, which keeps $2.00 a month. The change arrived as a documentation commit with no announcement post.",
   "severity": "minor",

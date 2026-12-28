@@ -1,0 +1,40 @@
+{
+  "id": "2026-12-04-google-durable-implicit-caching",
+  "date": "2026-12-04",
+  "announced": null,
+  "status": "done",
+  "provider": "google",
+  "provider_name": "Google",
+  "category": "model-feature",
+  "direction": "up",
+  "title": "Gemini 4 keeps implicit cache entries on SSD for 12 hours at no extra fee",
+  "summary": "Gemini 4 models can now keep implicit cache prefixes that were evicted from memory in encrypted SSD storage for up to 12 hours, which lifts cache hit rates without charging for the storage. Projects holding an approved zero data retention exception stay on in-memory caching only, so the change does not reach every project.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "kind": "official-changelog",
+      "publisher": "Google",
+      "title": "Gemini API release notes, 4 December 2026",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/caching",
+      "kind": "official-docs",
+      "publisher": "Google",
+      "title": "Implicit caching",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "gemini-4",
+    "caching",
+    "context-caching"
+  ]
+}

@@ -19,7 +19,7 @@ const config = JSON.parse(readFileSync(new URL("site.config.json", ROOT), "utf8"
 const baseUrl = config.base_url.endsWith("/") ? config.base_url : `${config.base_url}/`;
 const siteTitle = config.title || "ayak";
 const description =
-  "A timeline of breaking changes across AI providers: rate limits, pricing and credits, model deprecations, and policy resets.";
+  "A timeline of changes across AI providers in both directions: rate limits and quotas cut or raised, prices and credits, models retired and models restored, and policy resets.";
 
 // The day a change became public. Older entries predate the field, so an entry
 // without one was announced the day it took effect.
@@ -58,6 +58,11 @@ const categories = [
   { value: "policy-tos", label: "policy" },
 ];
 const severities = ["major", "minor", "patch"];
+const directions = [
+  { value: "up", text: "upward" },
+  { value: "down", text: "downward" },
+];
+const directionWord = { up: "upward", down: "downward" };
 const providerMap = new Map();
 for (const entry of entries) providerMap.set(entry.provider, entry.provider_name);
 const providers = [...providerMap]
@@ -85,13 +90,14 @@ const entryHtml = (entry) => {
   return `      <li class="entry" id="${esc(entry.id)}"
           data-date="${esc(entry.date)}"
           data-announced="${esc(announced)}"
+          data-direction="${esc(entry.direction)}"
           data-provider="${esc(entry.provider)}"
           data-category="${esc(entry.category)}"
           data-severity="${esc(entry.severity)}"
           data-silent="${entry.silent ? "yes" : "no"}">
         <p class="when">announced on <time datetime="${esc(announced)}">${label(announced)}</time> &middot; takes effect on <time datetime="${esc(entry.date)}">${label(entry.date)}</time> ${status}${silent}</p>
         <h2><a href="#${esc(entry.id)}">${esc(entry.title)}</a></h2>
-        <p class="tags"><span class="provider">${esc(entry.provider_name)}</span> <span class="category">${esc(entry.category)}</span> <span class="severity severity-${esc(entry.severity)}">${esc(entry.severity)}</span></p>
+        <p class="tags"><span class="direction direction-${esc(entry.direction)}">${entry.direction === "up" ? "\u2191" : "\u2193"} ${esc(directionWord[entry.direction])}</span> <span class="provider">${esc(entry.provider_name)}</span> <span class="category">${esc(entry.category)}</span> <span class="severity severity-${esc(entry.severity)}">${esc(entry.severity)}</span></p>
         <p class="summary">${esc(entry.summary)}</p>
         <p class="sources">Sources: ${sourceLinks(entry)}</p>
       </li>`;
@@ -169,6 +175,9 @@ const html = `<!doctype html>
       .entry h2 a:hover { text-decoration: underline; }
       .tags { margin: 0 0 8px; font-size: 0.8rem; color: #6b6562; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
       .tags .provider { font-weight: 600; color: #23201f; }
+      .direction { font-weight: 600; }
+      .direction-up { color: #176b60; }
+      .direction-down { color: #8a4a3a; }
       .severity { font-weight: 600; }
       .severity-major { color: #a3271f; }
       .severity-minor { color: #7a5a12; }
@@ -201,6 +210,7 @@ const html = `<!doctype html>
       <h1 class="sr-only">${esc(siteTitle)} - ${esc(description)}</h1>
 
       <form class="filters" id="filters">
+${checkGroup("direction-checks", "Direction", directions)}
 ${checkGroup(
   "provider-checks",
   "Provider",
@@ -215,13 +225,13 @@ ${checkGroup(
   "severity-checks",
   "Severity",
   severities.map((s) => ({ value: s, text: s })),
-  `          <select id="sort" class="sort" aria-label="Sort order">
-            <option value="effect-desc">Latest effect</option>
-            <option value="effect-asc">Soonest effect</option>
-            <option value="announced-desc">Newest announced</option>
-            <option value="announced-asc">Oldest announced</option>
-            <option value="severity">Most severe</option>
-            <option value="severity-asc">Least severe</option>
+  `          <select id="sort" class="sort" aria-label="Sort order" title="Sort: effect date, announcement date or severity; the arrow is the direction">
+            <option value="effect-desc">Effect \u2193</option>
+            <option value="effect-asc">Effect \u2191</option>
+            <option value="announced-desc">Announced \u2193</option>
+            <option value="announced-asc">Announced \u2191</option>
+            <option value="severity">Severity \u2193</option>
+            <option value="severity-asc">Severity \u2191</option>
           </select>`,
 )}
         <div class="foot">
@@ -245,6 +255,7 @@ ${entries.map(entryHtml).join("\n")}
       (() => {
         const params = () => new URLSearchParams(location.search);
         const groups = {
+          direction: document.getElementById("direction-checks"),
           provider: document.getElementById("provider-checks"),
           category: document.getElementById("category-checks"),
           severity: document.getElementById("severity-checks"),
@@ -313,7 +324,7 @@ ${entries.map(entryHtml).join("\n")}
 
         const writeUrl = () => {
           const next = new URLSearchParams();
-          for (const group of ["provider", "category", "severity"]) {
+          for (const group of ["direction", "provider", "category", "severity"]) {
             const values = ticked(group);
             if (values.length && values.length < boxes(group).length) next.set(group, values.join(","));
           }
@@ -329,6 +340,7 @@ ${entries.map(entryHtml).join("\n")}
 
         const apply = () => {
           const want = {
+            direction: ticked("direction"),
             provider: ticked("provider"),
             category: ticked("category"),
             severity: ticked("severity"),
@@ -336,6 +348,7 @@ ${entries.map(entryHtml).join("\n")}
           let shown = 0;
           for (const item of items) {
             const ok =
+              (!want.direction.length || want.direction.includes(item.dataset.direction)) &&
               (!want.provider.length || want.provider.includes(item.dataset.provider)) &&
               (!want.category.length || want.category.includes(item.dataset.category)) &&
               (!want.severity.length || want.severity.includes(item.dataset.severity)) &&
@@ -346,9 +359,11 @@ ${entries.map(entryHtml).join("\n")}
           empty.classList.toggle("shown", shown === 0);
 
           const parts = [];
+          const dirs = names("direction");
           const providers = names("provider");
           const cats = names("category");
           const sevs = names("severity");
+          if (dirs.length) parts.push(dirs.map((d) => d + " only").join(", "));
           if (providers.length) parts.push(providers.join(", "));
           if (cats.length) parts.push(cats.join(", "));
           if (sevs.length) parts.push(sevs.join(", "));
@@ -369,7 +384,7 @@ ${entries.map(entryHtml).join("\n")}
 
         const read = () => {
           const params = new URLSearchParams(location.search);
-          for (const group of ["provider", "category", "severity"]) {
+          for (const group of ["direction", "provider", "category", "severity"]) {
             const values = (params.get(group) || "").split(",").filter(Boolean);
             for (const box of boxes(group)) box.checked = values.includes(box.value);
           }
@@ -410,7 +425,7 @@ ${feedEntries
       <pubDate>${rfc822(announcedOf(e))}</pubDate>
       <category>${esc(e.category)}</category>
       <description>${esc(
-        `Announced ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${e.status !== "done" ? `, ${e.status}` : ""}. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
+        `Announced ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${e.status !== "done" ? `, ${e.status}` : ""}. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
       )}</description>
     </item>`,
   )
@@ -430,11 +445,11 @@ const feed = {
     id: e.id,
     url: `${baseUrl}#${e.id}`,
     title: itemTitle(e),
-    content_text: `Announced ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${
+    content_text: `Announced ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${
       e.status !== "done" ? `, ${e.status}` : ""
     }. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
     date_published: `${announcedOf(e)}T00:00:00Z`,
-    tags: [e.category, e.severity, e.provider, ...(e.silent ? ["silent"] : [])],
+    tags: [e.category, e.severity, e.provider, directionWord[e.direction], ...(e.silent ? ["silent"] : [])],
   })),
 };
 

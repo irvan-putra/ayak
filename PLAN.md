@@ -7,23 +7,31 @@ often, and how a wrong, cancelled or reversed entry is handled.
 
 ## What is logged
 
-A breaking change that a provider made, or has announced, to its AI service or
-product:
+A change that a provider made, or has announced, to its AI service or product,
+in either direction. A reset downward is the usual case; a reset upward counts
+the same, because the thing people plan around moved just as much.
 
-- **rate-limit**: RPM, TPM or RPD cuts, rolling windows, request caps, throttling.
+- **rate-limit**: RPM, TPM or RPD cuts, rolling windows, request caps,
+  throttling, and limits raised or a tier's ceiling lifted.
 - **pricing-tier**: free tier removals, credit expirations, price hikes, billing
-  model changes, introductory prices ending.
+  model changes, introductory prices ending, and price cuts, credits granted or
+  included usage raised.
 - **model-feature**: deprecations, silent downgrades, auto-routing to another
-  model, context and feature caps, removed parameters.
+  model, context and feature caps, removed parameters, and a feature or model
+  brought back.
 - **policy-tos**: regional blocks, data and retention policy changes, data
-  residency requirements.
+  residency requirements, and a restriction lifted.
+
+Every entry carries a `direction`, `up` or `down`, stored in the file rather than
+worked out when the page renders. It is the user's direction, not the number's:
+a quota raised is up, a price cut is up, a model retired is down.
 
 Products are in scope, not only APIs. A change to a plan, a quota or a data term
 counts when people build on it or pay for it, and the entry says which.
 
-Not logged: new model launches, price cuts, higher limits, and anything a provider
-only previewed without a date. A log of every release is noise; this is a log of
-what broke.
+Not logged: a launch that changes nothing for anyone already using the product,
+and anything a provider only previewed without a date. A log of every release is
+noise.
 
 ## One entry, one file
 
@@ -70,6 +78,20 @@ does a working integration have to do?
 A price change is `minor` even when the number is large, because nothing stops
 working. A shutdown is `major` however quiet the notice, and it stays major
 whether or not a replacement catches the traffic.
+
+For an upward change the same question decides the level, asked the other way
+round: how much does what people already rely on move?
+
+- **major**: the terms move for most people. A price cut of 20% or more across a
+  model line, limits raised at every tier, a retired model or feature brought
+  back for everyone.
+- **minor**: real but bounded. One model's limits raised, one model's price cut,
+  a plan's included usage raised, a restriction lifted for one kind of customer.
+- **patch**: it arrives with a new model, a preview or a narrow feature, so a
+  project that changes nothing keeps paying what it paid before.
+
+So a big raise and a big cut both read `major`: severity measures how far the
+ground moved, not which way.
 
 ## Sources
 
@@ -156,10 +178,13 @@ the publish.
 
 - Live: <https://vanipy.com/ayak/>
 - Feeds: <https://vanipy.com/ayak/rss.xml> and <https://vanipy.com/ayak/feed.json>
-- Filters for provider, category, severity and silent live in the query string
-  (`?provider=openai&severity=major`), so a filtered view can be linked to.
-- Announced entries are listed apart from what is in force, and each one resolves
-  when its date arrives.
+- Filters for direction, provider, category, severity and silent live in the query
+  string (`?direction=up&provider=openai&severity=major`), so a filtered view can
+  be linked to. The sort order goes in the same place (`?sort=announced-desc`).
+- One list, no sections: a change announced for next year sits among the ones
+  already in force, and every entry says both dates the same way, announced on X
+  and takes effect on Y.
+- The sort covers both dates in both directions, and severity in both directions.
 
 `site.config.json` holds the address. Every absolute link the site and the feeds
 build comes from `base_url` there, so a fork edits that one file and points it at

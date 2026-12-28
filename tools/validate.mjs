@@ -7,6 +7,7 @@ const DIR = new URL("../data/entries/", import.meta.url);
 
 const CATEGORIES = ["rate-limit", "pricing-tier", "model-feature", "policy-tos"];
 const SEVERITIES = ["major", "minor", "patch"];
+const DIRECTIONS = ["up", "down"];
 const STATUSES = ["announced", "done", "cancelled", "replaced", "reversed"];
 const KINDS = [
   "official-blog",
@@ -17,7 +18,7 @@ const KINDS = [
   "community",
 ];
 const KEYS = [
-  "id", "date", "announced", "status", "provider", "provider_name", "category",
+  "id", "date", "announced", "status", "provider", "provider_name", "category", "direction",
   "title", "summary", "severity", "silent", "sources",
   "reverses", "corrects", "reversed_by", "corrected_by", "replaced_by", "tags",
 ];
@@ -89,6 +90,7 @@ for (const file of files) {
 
   if (!CATEGORIES.includes(entry.category)) fail(where, `category must be one of ${CATEGORIES.join(", ")}`);
   if (!SEVERITIES.includes(entry.severity)) fail(where, `severity must be one of ${SEVERITIES.join(", ")}`);
+  if (!DIRECTIONS.includes(entry.direction)) fail(where, `direction must be one of ${DIRECTIONS.join(", ")}`);
   if (typeof entry.silent !== "boolean") fail(where, "silent must be true or false");
   if (typeof entry.title !== "string" || entry.title.length < 8 || entry.title.length > 120) {
     fail(where, "title must be 8-120 characters");

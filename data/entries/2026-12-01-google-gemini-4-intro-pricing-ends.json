@@ -6,6 +6,7 @@
   "provider": "google",
   "provider_name": "Google",
   "category": "pricing-tier",
+  "direction": "down",
   "title": "Gemini 4 Carbon and Argon introductory pricing ends, doubling the standard rate",
   "summary": "The introductory pricing period for gemini-4-carbon and gemini-4-argon ended on 30 November 2026. Standard paid-tier rates are now $4.00 per 1M input tokens, $20.00 per 1M output tokens (thinking tokens included) and $0.20 per 1M cached input tokens, double the $2.00/$10.00 introductory rates. Batch, Flex and Priority rates moved with them.",
   "severity": "minor",
