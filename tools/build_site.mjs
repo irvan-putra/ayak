@@ -582,6 +582,29 @@ const providerRows = [...new Set(entries.map((entry) => entry.provider_name))]
   })
   .sort((a, b) => b.total - a.total || a.provider.localeCompare(b.provider));
 
+// Share of the log by provider, and the notice runway: how many days each
+// provider gives between the day a change became known and the day it takes
+// effect. The runway is computed only from entries whose found_on is a fact, not
+// an estimate, and it says how many that leaves out.
+const providerShares = providerRows.map((row) => ({
+  ...row,
+  share: Math.round((row.total / entries.length) * 100),
+}));
+const dayGap = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
+const runway = [...new Set(entries.map((entry) => entry.provider_name))]
+  .map((provider) => {
+    const days = entries
+      .filter((entry) => entry.provider_name === provider)
+      .filter((entry) => entry.found_on && !(entry.estimated ?? []).includes("found_on"))
+      .map((entry) => dayGap(entry.found_on, entry.date))
+      .sort((a, b) => a - b);
+    return { provider, days };
+  })
+  .filter((row) => row.days.length > 0)
+  .sort((a, b) => a.days[0] - b.days[0]);
+const runwayMedian = (days) => days[Math.floor((days.length - 1) / 2)];
+const estimatedCount = entries.filter((entry) => (entry.estimated ?? []).includes("found_on")).length;
+
 const patternsHtml = `<!doctype html>
 <html lang="en">
   <head>
@@ -612,6 +635,9 @@ const patternsHtml = `<!doctype html>
       .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 8px; }
       footer { border-top: 1px solid #e6e1db; margin-top: 28px; padding-top: 12px; font-size: 0.78rem; color: #6b6562; }
       a { color: #176b60; }
+      .stack { display: flex; height: 26px; border-radius: 6px; overflow: hidden; background: #e9e4dd; }
+      .stack span { display: block; background: #176b60; border-right: 1px solid #f7f5f1; }
+      .stack span:nth-child(even) { background: #2f8b7c; }
     </style>
   </head>
   <body>
@@ -668,6 +694,40 @@ ${providerRows
   .join("\n")}
         <figcaption>
           ${providerRows.length} providers, ${quarters.length} quarters from ${esc(quarterLabel(quarters[0]))} to ${esc(quarterLabel(quarters[quarters.length - 1]))}. Google's ${providerRows[0].total} entries sit mostly in one quarter, which is what a backfill looks like rather than a habit.
+        </figcaption>
+      </figure>
+      <h2 class="section">Share of the log by provider</h2>
+      <p class="lede">
+        The same ${entries.length} entries as one bar, so the question "who dominates the log" has an answer without counting rows. It does not say whether a provider changes more or is watched harder: the watchlist gives Google 5 pages, OpenAI 4, GitHub 4, Anthropic 3, Mistral 3, Microsoft 2, Cerebras 2, Hugging Face 2, and AWS, DeepSeek and xAI one each.
+      </p>
+      <figure>
+        <div class="stack">
+${providerShares
+  .map(
+    (row) => `          <span style="width:${(row.total / entries.length) * 100}%" title="${esc(row.provider)}: ${row.total}"></span>`,
+  )
+  .join("\n")}
+        </div>
+        <figcaption>
+${providerShares.map((row) => `${esc(row.provider)} ${row.total} (${row.share}%)`).join(" &middot; ")}
+        </figcaption>
+      </figure>
+
+      <h2 class="section">Notice runway</h2>
+      <p class="lede">
+        Days between the day a change became known and the day it takes effect, per provider: the warning a working integration gets. Read only from the ${entries.length - estimatedCount} entries whose date became known is a fact; the other ${estimatedCount} were found when they were backfilled, so their runway would be zero by construction rather than by the provider's choice.
+      </p>
+      <figure>
+${runway
+  .map(
+    (row) => `        <div class="bar">
+          <div class="row"><span class="label">${esc(row.provider)}</span><span class="num">${row.days[0]}&ndash;${row.days[row.days.length - 1]} days</span></div>
+          <div class="num">${row.days.length} entr${row.days.length === 1 ? "y" : "ies"}, ${runwayMedian(row.days)} days typical${row.days[0] === 0 ? ", one became known the day it took effect" : ""}</div>
+        </div>`,
+  )
+  .join("\n")}
+        <figcaption>
+          Sorted by the shortest runway first. A provider with one entry has a number, not a habit, and a zero means that change became known the day it took effect.
         </figcaption>
       </figure>
       <p>
