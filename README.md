@@ -3,6 +3,8 @@
 A zero-backend, GitHub Pages-hosted timeline tracking breaking changes across AI
 providers: rate limits, pricing and credits, model deprecations, and policy resets.
 
+Live: https://vanipy.com/ayak/ · [RSS](https://vanipy.com/ayak/rss.xml) · [JSON feed](https://vanipy.com/ayak/feed.json)
+
 ## Categories
 
 - **rate-limit** - RPM/TPM/RPD cuts, rolling windows, throttling.

@@ -141,19 +141,23 @@ quiet week produces nothing.
 
 ## The site, the feeds and the address
 
-Not built yet. The plan when it is:
+Built. `tools/build_site.mjs` reads `data/entries/` and `site.config.json` and
+writes `_site/`: the timeline page, `rss.xml` and `feed.json`.
+`.github/workflows/pages.yml` runs the validator and the build on every push to
+`main` and deploys `_site` to GitHub Pages, so the repo is the store and a push is
+the publish.
 
-- a static page reads `data/entries/` at build time and renders the timeline
-  newest first, with client-side filters for provider, category, severity and
-  silent, and an announced entry shown as announced until it resolves;
-- `rss.xml` and a JSON feed are generated in the same build, sorted by `date`;
-- each entry's permalink is its `id` as an anchor;
-- no backend, no database: the repo is the store, and a push to main deploys.
+- Live: <https://vanipy.com/ayak/>
+- Feeds: <https://vanipy.com/ayak/rss.xml> and <https://vanipy.com/ayak/feed.json>
+- Filters for provider, category, severity and silent live in the query string
+  (`?provider=openai&severity=major`), so a filtered view can be linked to.
+- Announced entries are listed apart from what is in force, and each one resolves
+  when its date arrives.
 
-`site.config.json` holds the address. Every absolute link the site builds, the
-permalinks and the feed item links, comes from `base_url` there, so a fork edits
-that one file and points it at its own domain without touching the data or the
-templates.
+`site.config.json` holds the address. Every absolute link the site and the feeds
+build comes from `base_url` there, so a fork edits that one file and points it at
+its own domain without touching the data or the templates. The page's own links
+are relative, so it also works at `<owner>.github.io/ayak/`.
 
 ## Licence
 
