@@ -44,10 +44,11 @@ anchor a feed item and a page link point at.
 
 ## Dates and status
 
-- `date` is the day the change took effect, or the day it is announced to take
-  effect.
-- `announced` is the day the provider gave notice, when that differs. It is shown
-  on its own, so a reader can see how much runway the notice gave.
+- `date` is the day the change took effect, or the day it is set to take effect.
+- `announced` is the day the change became known: the day the provider gave
+  notice, when that differs from the effect date. The card reads it as "be known
+  from 11 Dec 2026", on its own line, so a reader can see how much runway the
+  notice gave.
 - `status` says where the entry stands:
   - `announced`: dated in the future.
   - `done`: it happened.
@@ -62,7 +63,8 @@ a silent edit.
 ## The card, and what the body does not say
 
 An entry renders as a card with a header and a body. The header carries the
-announced date, the effective date, the provider, the direction and the tags, so
+date the change became known, the effective date, the provider, the direction and
+the tags, so
 the body starts at the substance and never opens by repeating any of them: no
 "Google said on 5 December" and no "From 12 January 2027, ...". `tools/validate.mjs`
 fails an entry whose summary opens with its own date or with the publisher.
@@ -198,11 +200,14 @@ the publish.
 - Feeds: <https://vanipy.com/ayak/rss.xml> and <https://vanipy.com/ayak/feed.json>
 - Filters for direction, provider, category, severity and silent live in the query
   string (`?direction=up&provider=openai&severity=major`), so a filtered view can
-  be linked to. The sort order goes in the same place (`?sort=announced-desc`).
+  be linked to. The sort order goes in the same place (`?sort=announced-desc`, which the page
+  labels "Be known").
 - One list, no sections: a change announced for next year sits among the ones
-  already in force, and every entry says both dates the same way, announced on X
-  and takes effect on Y.
+  already in force, and every entry says both dates the same way, "be known from X"
+  and "takes effect on Y".
 - The sort covers both dates in both directions, and severity in both directions.
+  Its internal query values keep the older `announced-` prefix so links shared
+  before the wording change still resolve.
 
 `site.config.json` holds the address. Every absolute link the site and the feeds
 build comes from `base_url` there, so a fork edits that one file and points it at

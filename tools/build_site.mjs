@@ -101,7 +101,7 @@ const entryHtml = (entry) => {
           data-category="${esc(entry.category)}"
           data-severity="${esc(entry.severity)}"
           data-silent="${entry.silent ? "yes" : "no"}">
-        <p class="when">announced on <time datetime="${esc(announced)}">${label(announced)}</time> &middot; takes effect on <time datetime="${esc(entry.date)}">${label(entry.date)}</time> ${status}${silent}</p>
+        <p class="when">be known from <time datetime="${esc(announced)}">${label(announced)}</time> &middot; takes effect on <time datetime="${esc(entry.date)}">${label(entry.date)}</time> ${status}${silent}</p>
         <h2><a href="#${esc(entry.id)}">${esc(entry.title)}</a></h2>
         <p class="tags"><span class="direction direction-${esc(entry.direction)}">${entry.direction === "up" ? "\u2191" : "\u2193"} ${esc(directionWord[entry.direction])}</span> <span class="provider">${esc(entry.provider_name)}</span> <span class="category">${esc(entry.category)}</span> <span class="severity severity-${esc(entry.severity)}">${esc(entry.severity)}</span></p>
         <p class="summary">${esc(entry.summary)}</p>
@@ -235,11 +235,11 @@ ${checkGroup(
   "severity-checks",
   "Severity",
   severities.map((s) => ({ value: s, text: s })),
-  `          <select id="sort" class="sort" aria-label="Sort order" title="Sort: effect date, announcement date or severity; the arrow is the direction">
+  `          <select id="sort" class="sort" aria-label="Sort order" title="Sort: effect date, the date it became known, or severity; the arrow is the direction">
             <option value="effect-desc">Effect \u2193</option>
             <option value="effect-asc">Effect \u2191</option>
-            <option value="announced-desc">Announced \u2193</option>
-            <option value="announced-asc">Announced \u2191</option>
+            <option value="announced-desc">Be known \u2193</option>
+            <option value="announced-asc">Be known \u2191</option>
             <option value="severity">Severity \u2193</option>
             <option value="severity-asc">Severity \u2191</option>
           </select>`,
@@ -286,8 +286,8 @@ ${entries.map(entryHtml).join("\n")}
         const sortWords = {
           "effect-desc": "latest to take effect",
           "effect-asc": "soonest to take effect",
-          "announced-desc": "newest announced",
-          "announced-asc": "oldest announced",
+          "announced-desc": "newest known first",
+          "announced-asc": "oldest known first",
           severity: "most severe",
           "severity-asc": "least severe",
         };
@@ -435,7 +435,7 @@ ${feedEntries
       <pubDate>${rfc822(announcedOf(e))}</pubDate>
       <category>${esc(e.category)}</category>
       <description>${esc(
-        `Announced ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${e.status !== "done" ? `, ${e.status}` : ""}. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
+        `Known from ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${e.status !== "done" ? `, ${e.status}` : ""}. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
       )}</description>
     </item>`,
   )
@@ -455,7 +455,7 @@ const feed = {
     id: e.id,
     url: `${baseUrl}#${e.id}`,
     title: itemTitle(e),
-    content_text: `Announced ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${
+    content_text: `Known from ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${
       e.status !== "done" ? `, ${e.status}` : ""
     }. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
     date_published: `${announcedOf(e)}T00:00:00Z`,
