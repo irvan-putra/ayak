@@ -1,0 +1,39 @@
+{
+  "id": "2026-11-26-openai-gpt-6-2-usage-cap-correction",
+  "date": "2026-11-26",
+  "announced": "2026-11-25",
+  "status": "done",
+  "provider": "openai",
+  "provider_name": "OpenAI",
+  "category": "rate-limit",
+  "title": "OpenAI corrects a GPT-6.2 billing error and plan limits arrive sooner",
+  "summary": "OpenAI undercounted GPT-6.2 Astra and Sol usage from launch on 17 November 2026, and after the correction paying ChatGPT users reach their limits 40% faster on Astra and 25% faster on Sol than in launch week. Other models were not affected, nothing was charged retroactively, and Go, Plus, Pro and Business subscribers got a one-time banked reset.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://www.heise.de/en/news/OpenAI-corrects-billing-error-GPT-6-2-limits-arrive-sooner-11539518.html",
+      "kind": "journalist",
+      "publisher": "heise online",
+      "title": "OpenAI corrects billing error: GPT-6.2 limits arrive sooner, 26 November 2026",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://the-decoder.com/gpt-6-2-astra-users-now-hit-limits-40-faster-after-openai-patched-a-pricing-error/",
+      "kind": "journalist",
+      "publisher": "The Decoder",
+      "title": "GPT-6.2 Astra users now hit limits 40% faster after OpenAI patched a pricing error, 26 November 2026",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "chatgpt-plans"
+  ]
+}

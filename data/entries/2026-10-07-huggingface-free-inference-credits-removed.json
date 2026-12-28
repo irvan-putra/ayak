@@ -1,0 +1,37 @@
+{
+  "id": "2026-10-07-huggingface-free-inference-credits-removed",
+  "date": "2026-10-07",
+  "announced": null,
+  "status": "done",
+  "provider": "huggingface",
+  "provider_name": "Hugging Face",
+  "category": "pricing-tier",
+  "title": "Hugging Face free accounts lose the monthly Inference Providers credit",
+  "summary": "Free Hugging Face accounts no longer receive included monthly Inference Providers credits: the pricing table moved Free Users from $0.10 to None, and free users now buy credits or upgrade to PRO, which keeps $2.00 a month. The change arrived as a documentation commit with no announcement post.",
+  "severity": "minor",
+  "silent": true,
+  "sources": [
+    {
+      "url": "https://github.com/huggingface/hub-docs/pull/2865",
+      "kind": "official-docs",
+      "publisher": "Hugging Face",
+      "title": "docs(inference-providers): free users no longer get included monthly credits, merged 7 October 2026",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://huggingface.co/docs/inference-providers/pricing",
+      "kind": "official-docs",
+      "publisher": "Hugging Face",
+      "title": "Inference Providers pricing and billing",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "inference-providers"
+  ]
+}

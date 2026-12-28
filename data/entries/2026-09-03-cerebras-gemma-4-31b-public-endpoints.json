@@ -1,0 +1,30 @@
+{
+  "id": "2026-09-03-cerebras-gemma-4-31b-public-endpoints",
+  "date": "2026-09-03",
+  "announced": null,
+  "status": "done",
+  "provider": "cerebras",
+  "provider_name": "Cerebras",
+  "category": "model-feature",
+  "title": "gemma-4-31b leaves Cerebras public endpoints",
+  "summary": "From 3 September 2026 gemma-4-31b is no longer available on Cerebras public endpoints. qwen-3.8-27b is the suggested replacement, and Dedicated Endpoints keep Gemma 4 31B for customers who set one up.",
+  "severity": "major",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://inference-docs.cerebras.ai/support/change-log",
+      "kind": "official-changelog",
+      "publisher": "Cerebras",
+      "title": "Change Log, 3 September 2026",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "gemma-4-31b"
+  ]
+}

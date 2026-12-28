@@ -4,7 +4,7 @@ title: "[silent] "
 body:
   - type: markdown
     attributes:
-      value: For changes with no official notice. One accepted source is enough: a docs diff, a journalist report, or a community confirmation.
+      value: "For changes with no official notice. One accepted source is enough: a docs diff, a journalist report, or your own account of what changed."
   - type: input
     id: provider
     attributes:
@@ -41,7 +41,7 @@ body:
     id: sources
     attributes:
       label: Sources
-      description: What you have. A trusted tech journalist report, an official post, or a community thread with independent confirmations. Screenshots and error messages help.
+      description: What you have. A journalist report, an official post, a community thread, or your own report with the numbers you saw. Screenshots and error messages help.
       placeholder: |
         - https://
     validations:
@@ -49,7 +49,7 @@ body:
   - type: textarea
     id: confirmation
     attributes:
-      label: Community confirmation
-      description: Who else saw the same change, and where. Use this when a community confirmation is the evidence you have.
+      label: Who else saw it
+      description: Who else saw the same change, and where. Optional, since one report is enough.
     validations:
-      required: true
+      required: false

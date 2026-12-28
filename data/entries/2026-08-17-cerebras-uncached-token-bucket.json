@@ -1,0 +1,30 @@
+{
+  "id": "2026-08-17-cerebras-uncached-token-bucket",
+  "date": "2026-08-17",
+  "announced": null,
+  "status": "done",
+  "provider": "cerebras",
+  "provider_name": "Cerebras",
+  "category": "rate-limit",
+  "title": "Cerebras splits token limits into uncached and total buckets",
+  "summary": "Cerebras moved to a dual-bucket rate limit: every organization has an uncached token limit and a separate total token limit, and cached tokens no longer count toward the uncached budget. 429 errors now say which bucket was exceeded. The rollout was gradual and fully in effect for all organizations on 17 August 2026.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://inference-docs.cerebras.ai/support/change-log",
+      "kind": "official-changelog",
+      "publisher": "Cerebras",
+      "title": "Change Log: uncached rate limits",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "rate-limits"
+  ]
+}

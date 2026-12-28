@@ -1,0 +1,38 @@
+{
+  "id": "2027-01-12-google-gemini-4-cache-write-pricing",
+  "date": "2027-01-12",
+  "announced": "2026-12-11",
+  "status": "announced",
+  "provider": "google",
+  "provider_name": "Google",
+  "category": "pricing-tier",
+  "title": "Gemini 4 cache writes start costing 1.25x the base input rate",
+  "summary": "From 12 January 2027, cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate. In exchange, prompt caching gets a default minimum 5-minute TTL for the 95% read discount (0.05x). Projects can opt out of cache writes ahead of time.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "kind": "official-changelog",
+      "publisher": "Google",
+      "title": "Gemini API release notes, 11 December 2026",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "kind": "official-docs",
+      "publisher": "Google",
+      "title": "Gemini Developer API pricing: upcoming caching and pricing changes",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "gemini-4",
+    "context-caching"
+  ]
+}

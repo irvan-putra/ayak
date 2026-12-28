@@ -1,0 +1,16 @@
+The log in data/ (the entries, their summaries, and any feed built from them) is
+licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+International License (CC BY-NC-SA 4.0).
+
+Copyright (c) 2026 Irvan Putra
+
+You may share and adapt the log for non-commercial purposes, as long as you
+credit Irvan Putra and this repository, link the license, and license your
+adaptation under the same terms.
+
+License: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+The code in this repository (tools/, and any site source) stays under the MIT
+License in LICENSE. Each entry links its own sources, and those sources keep
+their own terms; this license covers the log's own text, not the pages it cites.

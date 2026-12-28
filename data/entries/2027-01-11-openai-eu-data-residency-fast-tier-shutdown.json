@@ -1,0 +1,31 @@
+{
+  "id": "2027-01-11-openai-eu-data-residency-fast-tier-shutdown",
+  "date": "2027-01-11",
+  "announced": "2026-11-18",
+  "status": "announced",
+  "provider": "openai",
+  "provider_name": "OpenAI",
+  "category": "policy-tos",
+  "title": "OpenAI ends EU data residency with fast or priority processing",
+  "summary": "OpenAI will shut down GPT-5.2, GPT-5.4 and GPT-5.4 mini with EU data residency and service_tier fast or priority on 11 January 2027. The replacements are the same models with EU data residency on standard processing (service_tier default), or the GPT-6.2 family. Teams that need EU residency and faster tiers have to choose one of the two.",
+  "severity": "major",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://platform.openai.com/docs/deprecations",
+      "kind": "official-docs",
+      "publisher": "OpenAI",
+      "title": "Deprecations: feature and endpoint deprecations",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "eu-data-residency",
+    "service-tier"
+  ]
+}

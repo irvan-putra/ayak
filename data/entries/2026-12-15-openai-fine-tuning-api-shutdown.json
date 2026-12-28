@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-15-openai-fine-tuning-api-shutdown",
+  "date": "2026-12-15",
+  "announced": "2026-05-07",
+  "status": "done",
+  "provider": "openai",
+  "provider_name": "OpenAI",
+  "category": "model-feature",
+  "title": "OpenAI shuts down the self-serve fine-tuning API and dashboard",
+  "summary": "The self-serve fine-tuning API and the Fine-tuning tab shut down on 15 December 2026, ahead of the original 6 January 2027 cutoff for new jobs. The /v1/fine_tuning jobs, checkpoint permissions, alpha graders and model_limits endpoints now return HTTP 410, and job history is gone. Inference on fine-tuned models keeps working until the base model shuts down.",
+  "severity": "major",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://platform.openai.com/docs/deprecations",
+      "kind": "official-docs",
+      "publisher": "OpenAI",
+      "title": "Deprecations: update to OpenAI's self-serve fine-tuning",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "fine-tuning"
+  ]
+}

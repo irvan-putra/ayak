@@ -1,0 +1,37 @@
+{
+  "id": "2026-08-17-deepseek-peak-pricing",
+  "date": "2026-08-17",
+  "announced": "2026-08-13",
+  "status": "done",
+  "provider": "deepseek",
+  "provider_name": "DeepSeek",
+  "category": "pricing-tier",
+  "title": "DeepSeek moves to peak and off-peak pricing with V4 Pro, up to 12x on cache-hit input",
+  "summary": "DeepSeek's V4 Pro pricing took effect at midnight on 17 August 2026 and introduced peak and off-peak rates. In peak hours (09:00-12:00 and 14:00-18:00) input went from 3 to 9 yuan per 1M tokens (3x), output from 6 to 27 yuan (4.5x), and cache-hit input from 0.025 to 0.3 yuan (12x); off-peak hours cost half the peak rate. The published price list now bills peak and off-peak separately.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://biz.chosun.com/en/en-international/2026/08/14/H7OGNXGZC5DRTOSRYNGDFUHKEM/",
+      "kind": "journalist",
+      "publisher": "Chosunbiz",
+      "title": "DeepSeek hikes API prices up to 12x as V4 Pro launches, 14 August 2026",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "kind": "official-docs",
+      "publisher": "DeepSeek",
+      "title": "Models and pricing: peak and off-peak rates",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "deepseek-v4-pro"
+  ]
+}

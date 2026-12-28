@@ -15,8 +15,8 @@ providers: rate limits, pricing and credits, model deprecations, and policy rese
 - Official provider blogs, changelogs and docs diffs.
 - Official social media posts from provider employees.
 - Reports from trusted tech journalists.
-- Verified community confirmations, required for silent changes that had no
-  official notice.
+- A developer's own report, or a community thread, for a silent change that had
+  no official notice.
 
 ## Rules
 
@@ -26,18 +26,22 @@ providers: rate limits, pricing and credits, model deprecations, and policy rese
 
 ## Data
 
-- `data/events.json` - the log, one entry per change, oldest first.
-- `data/events.schema.json` - the fields and the values they take.
+- `data/entries/` - the log, one small file per change, named by its id.
+- `data/entry.schema.json` - the fields and the values they take.
 - `PLAN.md` - how entries get filled, checked, corrected and reversed.
 - `node tools/validate.mjs` - the check every entry has to pass.
+- `site.config.json` - the address the site and the feeds are built from.
+
+## Licence
+
+The code is MIT, see `LICENSE`. The log is CC BY-NC-SA 4.0, see `LICENSE-DATA`.
 
 ## Contributing
 
 Open an issue with one of the templates:
 
 - **Report a new reset** - a change with an official notice.
-- **Flag a silent change** - a change nobody announced; needs community
-  confirmation.
+- **Flag a silent change** - a change nobody announced; one report is enough.
 - **Correction or reversal** - a fix to an entry, or a provider restoring what it
   took away.
 

@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-15-google-gemini-4-argon-shutdown",
+  "date": "2026-12-15",
+  "announced": "2026-12-01",
+  "status": "done",
+  "provider": "google",
+  "provider_name": "Google",
+  "category": "model-feature",
+  "title": "gemini-4-argon shut down and routes to gemini-4-carbon at Carbon rates",
+  "summary": "gemini-4-argon was shut down on 15 December 2026. Existing projects' requests route to gemini-4-carbon at Gemini Carbon rates ($4.00 per 1M input and $20.00 per 1M output on Standard), and new projects cannot call Argon. Google warns that Carbon can spend more thinking tokens on complex tasks, which can raise output spend and latency per request.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "kind": "official-docs",
+      "publisher": "Google",
+      "title": "Gemini deprecations: Gemini 4 models",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "kind": "official-changelog",
+      "publisher": "Google",
+      "title": "Gemini API release notes, 1 December 2026",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "gemini-4-argon",
+    "gemini-4-carbon"
+  ]
+}

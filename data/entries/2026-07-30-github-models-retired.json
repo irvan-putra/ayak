@@ -1,0 +1,37 @@
+{
+  "id": "2026-07-30-github-models-retired",
+  "date": "2026-07-30",
+  "announced": "2026-07-01",
+  "status": "done",
+  "provider": "github",
+  "provider_name": "GitHub",
+  "category": "model-feature",
+  "title": "GitHub Models is retired",
+  "summary": "GitHub retired GitHub Models on 30 July 2026: the playground, model catalog, inference API and bring-your-own-key access are gone for every customer, including existing customers with active usage. Microsoft Foundry is the suggested replacement for model access.",
+  "severity": "major",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/",
+      "kind": "official-changelog",
+      "publisher": "GitHub",
+      "title": "GitHub Models is now retired",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/",
+      "kind": "official-changelog",
+      "publisher": "GitHub",
+      "title": "GitHub Models is being fully retired on July 30, 2026",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "github-models"
+  ]
+}

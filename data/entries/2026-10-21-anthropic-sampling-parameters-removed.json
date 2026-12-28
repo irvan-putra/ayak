@@ -1,0 +1,31 @@
+{
+  "id": "2026-10-21-anthropic-sampling-parameters-removed",
+  "date": "2026-10-21",
+  "announced": null,
+  "status": "done",
+  "provider": "anthropic",
+  "provider_name": "Anthropic",
+  "category": "model-feature",
+  "title": "Claude API version 2026-10-21 removes temperature, top_p and top_k",
+  "summary": "In API version 2026-10-21 the temperature, top_p and top_k parameters are removed, and requests that set them return a 400 error. Earlier API versions still accept them when set to a non-default value on Claude 4.7 and later models and on Claude Mythos Preview. Anthropic's guidance is to omit them and steer behaviour with prompting.",
+  "severity": "major",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+      "kind": "official-docs",
+      "publisher": "Anthropic",
+      "title": "Model deprecations: API parameter deprecations",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "claude-api",
+    "parameters"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "2026-12-01-google-gemini-2-5-shutdown",
+  "date": "2026-12-01",
+  "announced": null,
+  "status": "done",
+  "provider": "google",
+  "provider_name": "Google",
+  "category": "model-feature",
+  "title": "gemini-2.5-pro and gemini-2.5-flash shut down and start routing to newer models",
+  "summary": "The Gemini API shut down gemini-2.5-pro and gemini-2.5-flash on 1 December 2026. Requests to those model IDs are routed automatically to gemini-3.8-flash and gemini-3.5-flash-lite at those models' rates, so a working integration changes model, price and behaviour without a code change. Google's migration guides list the breaking API changes.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "kind": "official-docs",
+      "publisher": "Google",
+      "title": "Gemini deprecations: Gemini 2.5 Pro and 2.5 Flash models",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "gemini-2.5-pro",
+    "gemini-2.5-flash",
+    "gemini-3.8-flash"
+  ]
+}

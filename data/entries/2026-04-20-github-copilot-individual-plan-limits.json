@@ -1,0 +1,30 @@
+{
+  "id": "2026-04-20-github-copilot-individual-plan-limits",
+  "date": "2026-04-20",
+  "announced": "2026-04-20",
+  "status": "done",
+  "provider": "github",
+  "provider_name": "GitHub",
+  "category": "rate-limit",
+  "title": "GitHub Copilot individual plans get tighter usage limits and paused signups",
+  "summary": "GitHub paused new signups for Copilot Student, Pro and Pro+ on 20 April 2026, tightened usage limits on individual plans (Pro+ keeps more than 5x Pro's limits), and removed Opus models from Pro while Opus 4.7 stayed on Pro+. Existing users can still move between plans, and refunds were offered until 20 May.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://blog.github.com/changelog/2026-04-20-changes-to-github-copilot-plans-for-individuals/",
+      "kind": "official-changelog",
+      "publisher": "GitHub",
+      "title": "Changes to GitHub Copilot plans for individuals",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "copilot"
+  ]
+}

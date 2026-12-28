@@ -1,12 +1,13 @@
-#!/usr/bin/env node
-// Checks data/events.json against the rules in PLAN.md and data/events.schema.json.
-// No dependencies: run `node tools/validate.mjs`.
+// Checks every entry in data/entries/ against the rules in PLAN.md and
+// data/entry.schema.json. No dependencies: run `node tools/validate.mjs`.
 
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+
+const DIR = new URL("../data/entries/", import.meta.url);
 
 const CATEGORIES = ["rate-limit", "pricing-tier", "model-feature", "policy-tos"];
-const SEVERITIES = ["high", "medium", "low"];
-const STATUSES = ["effective", "announced", "reversed"];
+const SEVERITIES = ["major", "minor", "patch"];
+const STATUSES = ["announced", "done", "cancelled", "replaced", "reversed"];
 const KINDS = [
   "official-blog",
   "official-changelog",
@@ -18,7 +19,7 @@ const KINDS = [
 const KEYS = [
   "id", "date", "announced", "status", "provider", "provider_name", "category",
   "title", "summary", "severity", "silent", "sources",
-  "reverses", "corrects", "reversed_by", "corrected_by", "tags",
+  "reverses", "corrects", "reversed_by", "corrected_by", "replaced_by", "tags",
 ];
 
 const problems = [];
@@ -27,34 +28,38 @@ const fail = (where, msg) => problems.push(`${where}: ${msg}`);
 const isDate = (v) =>
   typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(`${v}T00:00:00Z`));
 const isSlug = (v) => typeof v === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v);
-// Tags carry model ids, so a dot is allowed inside a tag.
 const isTag = (v) => typeof v === "string" && /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(v);
 const isId = (v) => typeof v === "string" && /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(v);
 
-let doc;
+let files;
 try {
-  doc = JSON.parse(readFileSync(new URL("../data/events.json", import.meta.url), "utf8"));
+  files = readdirSync(DIR).filter((f) => f.endsWith(".json")).sort();
 } catch (err) {
-  console.error(`data/events.json does not parse: ${err.message}`);
+  console.error(`data/entries/ cannot be read: ${err.message}`);
+  process.exit(1);
+}
+if (files.length === 0) {
+  console.error("data/entries/ holds no entries");
   process.exit(1);
 }
 
-if (doc.version !== 1) fail("file", "version must be 1");
-if (!isDate(doc.updated)) fail("file", "updated must be a YYYY-MM-DD date");
-if (!Array.isArray(doc.entries) || doc.entries.length === 0) fail("file", "entries must be a non-empty array");
-
-const entries = Array.isArray(doc.entries) ? doc.entries : [];
-const byId = new Map();
+const entries = [];
 const providerNames = new Map();
-let previousDate = "";
 
-entries.forEach((entry, index) => {
-  const where = `entries[${index}] (${entry && entry.id ? entry.id : "no id"})`;
-
+for (const file of files) {
+  const where = `data/entries/${file}`;
+  let entry;
+  try {
+    entry = JSON.parse(readFileSync(new URL(file, DIR), "utf8"));
+  } catch (err) {
+    fail(where, `does not parse: ${err.message}`);
+    continue;
+  }
   if (!entry || typeof entry !== "object") {
     fail(where, "not an object");
-    return;
+    continue;
   }
+  entries.push({ entry, where });
 
   for (const key of Object.keys(entry)) {
     if (!KEYS.includes(key)) fail(where, `unknown field "${key}"`);
@@ -64,15 +69,10 @@ entries.forEach((entry, index) => {
   }
 
   if (!isId(entry.id)) fail(where, "id must be <YYYY-MM-DD>-<slug>");
-  if (byId.has(entry.id)) fail(where, `duplicate id, also at entries[${byId.get(entry.id)}]`);
-  byId.set(entry.id, index);
+  else if (`${entry.id}.json` !== file) fail(where, `the file must be named ${entry.id}.json`);
 
   if (!isDate(entry.date)) fail(where, "date must be YYYY-MM-DD");
-  else {
-    if (isId(entry.id) && !entry.id.startsWith(entry.date)) fail(where, "id must start with the effective date");
-    if (previousDate && entry.date < previousDate) fail(where, "entries must be sorted by date, oldest first");
-    previousDate = entry.date;
-  }
+  else if (isId(entry.id) && !entry.id.startsWith(entry.date)) fail(where, "id must start with the effective date");
 
   if (entry.announced !== null && !isDate(entry.announced)) fail(where, "announced must be a date or null");
   if (entry.announced && isDate(entry.date) && entry.announced > entry.date) fail(where, "announced cannot be after date");
@@ -116,60 +116,64 @@ entries.forEach((entry, index) => {
     }
   });
 
-  // A silent change cannot rest on an official notice; it needs a docs diff, a report or a confirmation.
+  // A silent change cannot rest on an official notice; one docs diff, report or
+  // developer's own account is enough.
   if (entry.silent === true && kinds.length > 0) {
     const silentKinds = kinds.filter((k) => ["official-docs", "journalist", "community"].includes(k));
     if (silentKinds.length === 0) {
-      fail(where, "a silent entry needs a docs diff, a journalist report or a community confirmation");
+      fail(where, "a silent entry needs a docs diff, a journalist report or a developer's own report");
     }
   }
 
   if (!Array.isArray(entry.tags) || entry.tags.some((t) => !isTag(t))) fail(where, "tags must be lowercase ids, dots allowed");
   if (Array.isArray(entry.tags) && new Set(entry.tags).size !== entry.tags.length) fail(where, "tags must be unique");
 
-  for (const key of ["reverses", "corrects"]) {
+  for (const key of ["reverses", "corrects", "replaced_by"]) {
     const target = entry[key];
     if (target === null) continue;
     if (!isId(target)) fail(where, `${key} must be an entry id or null`);
     else if (target === entry.id) fail(where, `${key} cannot point at itself`);
   }
-});
+}
+
+const byId = new Map(entries.map(({ entry }) => [entry.id, entry]));
 
 // Pointers must resolve, and both sides must agree.
-for (const entry of entries) {
-  if (!entry || !entry.id) continue;
+for (const { entry } of entries) {
   for (const [key, mirror] of [["reverses", "reversed_by"], ["corrects", "corrected_by"]]) {
     const target = entry[key];
     if (target) {
-      const other = entries.find((e) => e && e.id === target);
-      if (!other) fail(entry.id, `${key} points at "${target}", which is not in the file`);
+      const other = byId.get(target);
+      if (!other) fail(entry.id, `${key} points at "${target}", which has no entry file`);
       else if (other[mirror] !== entry.id) {
         fail(entry.id, `${key} points at "${target}" but its ${mirror} is ${JSON.stringify(other[mirror])}`);
       }
     }
     if (entry[mirror]) {
-      const source = entries.find((e) => e && e.id === entry[mirror]);
-      if (!source) fail(entry.id, `${mirror} points at "${entry[mirror]}", which is not in the file`);
+      if (!byId.has(entry[mirror])) fail(entry.id, `${mirror} points at "${entry[mirror]}", which has no entry file`);
     }
   }
   if (entry.status === "reversed" && !entry.reversed_by) fail(entry.id, "status reversed needs reversed_by");
   if (entry.status !== "reversed" && entry.reversed_by) fail(entry.id, "reversed_by is set but status is not reversed");
+  if (entry.status === "replaced" && !entry.replaced_by) fail(entry.id, "status replaced needs replaced_by");
+  if (entry.status !== "replaced" && entry.replaced_by) fail(entry.id, "replaced_by is set but status is not replaced");
 }
 
 if (problems.length > 0) {
-  console.error(`data/events.json has ${problems.length} problem(s):`);
+  console.error(`data/entries/ has ${problems.length} problem(s):`);
   for (const problem of problems) console.error(`  - ${problem}`);
   process.exit(1);
 }
 
 const count = (key) => {
   const tally = {};
-  for (const entry of entries) tally[entry[key]] = (tally[entry[key]] || 0) + 1;
+  for (const { entry } of entries) tally[entry[key]] = (tally[entry[key]] || 0) + 1;
   return tally;
 };
 
-console.log(`data/events.json: ${entries.length} entries, all checks pass.`);
+console.log(`data/entries/: ${entries.length} entries, all checks pass.`);
 console.log(`  categories: ${JSON.stringify(count("category"))}`);
 console.log(`  providers:  ${JSON.stringify(count("provider"))}`);
+console.log(`  severity:   ${JSON.stringify(count("severity"))}`);
 console.log(`  status:     ${JSON.stringify(count("status"))}`);
-console.log(`  silent:     ${entries.filter((e) => e.silent).length}`);
+console.log(`  silent:     ${entries.filter(({ entry }) => entry.silent).length}`);

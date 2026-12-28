@@ -1,0 +1,38 @@
+{
+  "id": "2026-06-01-github-copilot-usage-based-billing",
+  "date": "2026-06-01",
+  "announced": null,
+  "status": "done",
+  "provider": "github",
+  "provider_name": "GitHub",
+  "category": "pricing-tier",
+  "title": "GitHub Copilot moves every plan to usage-based billing in AI Credits",
+  "summary": "From 1 June 2026 all Copilot plans bill on GitHub AI Credits instead of premium requests. Each plan carries a monthly included allowance, extra spend needs an additional budget, and Copilot code review also consumes GitHub Actions minutes on top of AI Credits. Annual Pro and Pro+ subscribers can stay on request-based billing until their plan ends, then drop to Copilot Free.",
+  "severity": "minor",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://blog.github.com/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/",
+      "kind": "official-changelog",
+      "publisher": "GitHub",
+      "title": "Updates to GitHub Copilot billing and plans",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing",
+      "kind": "official-docs",
+      "publisher": "GitHub",
+      "title": "What changed with Copilot billing (legacy)",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "copilot",
+    "ai-credits"
+  ]
+}

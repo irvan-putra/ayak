@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-21-anthropic-opus-5-6-retention-requirement",
+  "date": "2026-12-21",
+  "announced": "2026-12-21",
+  "status": "done",
+  "provider": "anthropic",
+  "provider_name": "Anthropic",
+  "category": "policy-tos",
+  "title": "Claude Opus 5.6 requires 30-day data retention, ZDR does not cover it by default",
+  "summary": "Anthropic classed Claude Opus 5.6 as a Covered Model: it requires 30-day data retention unless the organization is eligible to use it with zero data retention, and automatic ZDR coverage no longer applies across workspaces, Claude Enterprise organizations and third-party platforms. Claude Opus 5.5 and earlier keep their ZDR terms, and Sonnet 5.6 is offered as the ZDR-compatible alternative. Consumer plans are unaffected.",
+  "severity": "major",
+  "silent": false,
+  "sources": [
+    {
+      "url": "https://docs.anthropic.com/en/release-notes/api",
+      "kind": "official-changelog",
+      "publisher": "Anthropic",
+      "title": "Claude Platform release notes, 21 December 2026",
+      "retrieved": "2026-12-28"
+    },
+    {
+      "url": "https://www.notebookcheck.net/Anthropic-mandates-30-day-data-retention-on-Claude-Opus-5-6-even-for-ZDR-customers.1486906.0.html",
+      "kind": "journalist",
+      "publisher": "Notebookcheck",
+      "title": "Anthropic mandates 30-day data retention on Claude Opus 5.6, even for ZDR customers, 24 December 2026",
+      "retrieved": "2026-12-28"
+    }
+  ],
+  "reverses": null,
+  "corrects": null,
+  "reversed_by": null,
+  "corrected_by": null,
+  "replaced_by": null,
+  "tags": [
+    "claude-opus-5-6",
+    "data-retention",
+    "zdr"
+  ]
+}
