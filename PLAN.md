@@ -57,15 +57,19 @@ Three levels, borrowed from semver because they answer the same question: what
 does a working integration have to do?
 
 - **major**: it stops working until it changes code or config, or a term makes its
-  current use invalid.
+  current use invalid. A shutdown, retirement or removal of a model, endpoint,
+  product or plan is major on its own, even when requests auto-route to a
+  replacement: Irvan's call on 28 December 2026, "shutdown is major", because a
+  house that wakes up to find the model gone is not a minor change and
+  auto-routing is a consolation, not a substitute.
 - **minor**: it keeps working, but the model, allowance, price or data handling
   changes under it.
 - **patch**: the change lands on new projects, previews or a narrow feature, and a
   running integration sees nothing.
 
 A price change is `minor` even when the number is large, because nothing stops
-working; a removed endpoint is `major` however quiet the notice. The two are
-separate facts and the entry states both.
+working. A shutdown is `major` however quiet the notice, and it stays major
+whether or not a replacement catches the traffic.
 
 ## Sources
 

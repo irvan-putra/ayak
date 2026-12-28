@@ -6,9 +6,24 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "id", "date", "announced", "status", "provider", "provider_name", "category",
-    "title", "summary", "severity", "silent", "sources",
-    "reverses", "corrects", "reversed_by", "corrected_by", "replaced_by", "tags"
+    "id",
+    "date",
+    "announced",
+    "status",
+    "provider",
+    "provider_name",
+    "category",
+    "title",
+    "summary",
+    "severity",
+    "silent",
+    "sources",
+    "reverses",
+    "corrects",
+    "reversed_by",
+    "corrected_by",
+    "replaced_by",
+    "tags"
   ],
   "properties": {
     "id": {
@@ -23,12 +38,26 @@
       "description": "The day the change took effect, or the day it is announced to take effect while status is announced."
     },
     "announced": {
-      "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }],
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "description": "The day the provider gave notice, when that differs from the effective date. Shown on its own in the timeline."
     },
     "status": {
       "type": "string",
-      "enum": ["announced", "done", "cancelled", "replaced", "reversed"],
+      "enum": [
+        "announced",
+        "done",
+        "cancelled",
+        "replaced",
+        "reversed"
+      ],
       "description": "announced: dated in the future. done: it happened. cancelled: the announced change did not happen by its date. replaced: something else took its place, named in replaced_by. reversed: a later entry reversed it."
     },
     "provider": {
@@ -36,17 +65,37 @@
       "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
       "description": "The company that announced the change, lowercase, one spelling per company. Platforms that carry another company's models, such as Azure, Bedrock or Vertex, are tags, not providers."
     },
-    "provider_name": { "type": "string", "minLength": 1 },
+    "provider_name": {
+      "type": "string",
+      "minLength": 1
+    },
     "category": {
       "type": "string",
-      "enum": ["rate-limit", "pricing-tier", "model-feature", "policy-tos"]
+      "enum": [
+        "rate-limit",
+        "pricing-tier",
+        "model-feature",
+        "policy-tos"
+      ]
     },
-    "title": { "type": "string", "minLength": 8, "maxLength": 120 },
-    "summary": { "type": "string", "minLength": 40, "maxLength": 900 },
+    "title": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 120
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 40,
+      "maxLength": 900
+    },
     "severity": {
       "type": "string",
-      "enum": ["major", "minor", "patch"],
-      "description": "Semver's shape. major: a working integration stops working until it changes code or config, or a term makes its current use invalid. minor: it keeps working, but the model, allowance, price or data handling changes under it. patch: the change lands on new projects, previews or a narrow feature, and a running integration sees nothing."
+      "enum": [
+        "major",
+        "minor",
+        "patch"
+      ],
+      "description": "Semver's shape. major: it stops working until it changes code or config, or a term makes its current use invalid, and a shutdown, retirement or removal of a model, endpoint, product or plan is major on its own even when requests auto-route to a replacement. minor: it keeps working, but the model, allowance, price or data handling changes under it. patch: the change lands on new projects, previews or a narrow feature, and a running integration sees nothing."
     },
     "silent": {
       "type": "boolean",
@@ -55,14 +104,64 @@
     "sources": {
       "type": "array",
       "minItems": 1,
-      "items": { "$ref": "#/$defs/source" }
+      "items": {
+        "$ref": "#/$defs/source"
+      }
     },
-    "reverses": { "anyOf": [{ "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$" }, { "type": "null" }] },
-    "corrects": { "anyOf": [{ "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$" }, { "type": "null" }] },
-    "reversed_by": { "anyOf": [{ "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$" }, { "type": "null" }] },
-    "corrected_by": { "anyOf": [{ "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$" }, { "type": "null" }] },
+    "reverses": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "corrects": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reversed_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "corrected_by": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
     "replaced_by": {
-      "anyOf": [{ "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$" }, { "type": "null" }],
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+$"
+        },
+        {
+          "type": "null"
+        }
+      ],
       "description": "The entry that took this announced change's place, when status is replaced."
     },
     "tags": {
@@ -79,16 +178,38 @@
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["url", "kind", "publisher", "title", "retrieved"],
+      "required": [
+        "url",
+        "kind",
+        "publisher",
+        "title",
+        "retrieved"
+      ],
       "properties": {
-        "url": { "type": "string", "pattern": "^https://" },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
         "kind": {
           "type": "string",
-          "enum": ["official-blog", "official-changelog", "official-docs", "official-post", "journalist", "community"],
+          "enum": [
+            "official-blog",
+            "official-changelog",
+            "official-docs",
+            "official-post",
+            "journalist",
+            "community"
+          ],
           "description": "Accepted kinds. community covers a developer's own report as well as a community thread, and one report is enough for a silent change."
         },
-        "publisher": { "type": "string", "minLength": 1 },
-        "title": { "type": "string", "minLength": 1 },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
         "retrieved": {
           "type": "string",
           "format": "date",
