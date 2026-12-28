@@ -8,7 +8,7 @@
   "category": "model-feature",
   "direction": "down",
   "title": "GitHub Models is retired",
-  "summary": "The GitHub Models service is gone: the playground, model catalog, inference API and bring-your-own-key access are closed to every customer, including existing customers with active usage. Microsoft Foundry is the suggested replacement for model access.",
+  "summary": "The GitHub Models service is gone: [the playground, model catalog, inference API and bring-your-own-key access](https://blog.github.com/changelog/2026-07-30-github-models-is-now-retired/) are closed to every customer, including existing customers with active usage. [Microsoft Foundry is the suggested replacement](https://blog.github.com/changelog/2026-07-01-github-models-is-being-fully-retired-on-july-30-2026/) for model access.",
   "severity": "major",
   "silent": false,
   "sources": [

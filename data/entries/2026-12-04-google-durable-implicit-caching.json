@@ -8,7 +8,7 @@
   "category": "model-feature",
   "direction": "up",
   "title": "Gemini 4 keeps implicit cache entries on SSD for 12 hours at no extra fee",
-  "summary": "Gemini 4 models can now keep implicit cache prefixes that were evicted from memory in encrypted SSD storage for up to 12 hours, which lifts cache hit rates without charging for the storage. Projects holding an approved zero data retention exception stay on in-memory caching only, so the change does not reach every project.",
+  "summary": "Gemini 4 models can now [keep implicit cache prefixes that were evicted from memory in encrypted SSD storage for up to 12 hours](https://ai.google.dev/gemini-api/docs/changelog), which lifts cache hit rates without charging for the storage. [Projects holding an approved zero data retention exception](https://ai.google.dev/gemini-api/docs/caching) stay on in-memory caching only, so the change does not reach every project.",
   "severity": "minor",
   "silent": false,
   "sources": [

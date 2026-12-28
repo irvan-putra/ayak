@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "up",
   "title": "DeepSeek cuts cache-hit input prices to a tenth and discounts V4 Pro 75%",
-  "summary": "Input cache hits across the whole API cost one-tenth of what they did, and a 75% discount went on the newly released DeepSeek-V4-Pro until 5 May 2026. Reuters reported both from the company's post on X, and the discount was the opening move in a price fight with the other Chinese model providers.",
+  "summary": "Input cache hits across the whole API [cost one-tenth of what they did](https://api-docs.deepseek.com/quick_start/pricing), and a 75% discount went on the newly released DeepSeek-V4-Pro until 5 May 2026. [Reuters reported both](https://www.reuters.com/world/china/chinas-deepseek-slashes-prices-new-ai-model-2026-04-27/) from the company's post on X, and the discount was the opening move in a price fight with the other Chinese model providers.",
   "severity": "major",
   "silent": false,
   "sources": [

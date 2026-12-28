@@ -8,7 +8,7 @@
   "category": "model-feature",
   "direction": "down",
   "title": "Claude Sonnet 4.5 retired on the Claude API",
-  "summary": "claude-sonnet-4-5-20250929 and claude-sonnet-4-5 were retired on the Claude API on 30 November 2026, and requests to them now return an error. The deprecation table names claude-sonnet-5-6 as the replacement. The model stays available as a deprecated model on Amazon Bedrock, which sets its own retirement dates.",
+  "summary": "claude-sonnet-4-5-20250929 and claude-sonnet-4-5 [were retired on the Claude API](https://docs.anthropic.com/en/release-notes/api), and requests to them now return an error. The [deprecation table](https://docs.anthropic.com/en/docs/about-claude/model-deprecations) names claude-sonnet-5-6 as the replacement. The model stays available as a deprecated model on Amazon Bedrock, which sets its own retirement dates.",
   "severity": "major",
   "silent": false,
   "sources": [

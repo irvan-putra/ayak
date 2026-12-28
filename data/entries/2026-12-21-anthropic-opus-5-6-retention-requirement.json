@@ -8,7 +8,7 @@
   "category": "policy-tos",
   "direction": "down",
   "title": "Claude Opus 5.6 requires 30-day data retention, ZDR does not cover it by default",
-  "summary": "Claude Opus 5.6 is classed as a Covered Model: it requires 30-day data retention unless the organization is eligible to use it with zero data retention, and automatic ZDR coverage no longer applies across workspaces, Claude Enterprise organizations and third-party platforms. Claude Opus 5.5 and earlier keep their ZDR terms, and Sonnet 5.6 is offered as the ZDR-compatible alternative. Consumer plans are unaffected.",
+  "summary": "Claude Opus 5.6 [is classed as a Covered Model](https://docs.anthropic.com/en/release-notes/api): it requires 30-day data retention unless the organization is eligible to use it with zero data retention, and automatic ZDR coverage no longer applies across workspaces, Claude Enterprise organizations and third-party platforms. Claude Opus 5.5 and earlier keep their ZDR terms, and Sonnet 5.6 is offered as the ZDR-compatible alternative. [Notebookcheck reads the change](https://www.notebookcheck.net/Anthropic-mandates-30-day-data-retention-on-Claude-Opus-5-6-even-for-ZDR-customers.1486906.0.html) as retention reaching ZDR customers too. Consumer plans are unaffected.",
   "severity": "major",
   "silent": false,
   "sources": [

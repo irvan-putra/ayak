@@ -11,7 +11,7 @@
 // written into the query string so a filtered view can be linked.
 
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { sourceLabels } from "./source_label.mjs";
+import { bodySegments, bodyText } from "./body.mjs";
 
 const ROOT = new URL("../", import.meta.url);
 const OUT = new URL("../_site/", import.meta.url);
@@ -75,13 +75,18 @@ const itemTitle = (entry) =>
     ? entry.title
     : `${entry.provider_name}: ${entry.title}`;
 
-// Each link carries its own page's title, so two sources never read the same.
-const sourceLinks = (entry) => {
-  const labels = sourceLabels(entry.sources);
-  return entry.sources
-    .map((s, i) => `<a href="${esc(s.url)}" rel="noreferrer">${esc(labels[i])}</a>`)
-    .join(", ");
-};
+// The body links each claim to the page it rests on, on the claim's own words.
+// The source's title rides along in the link's title attribute, so a reader who
+// needs to know which page it is still has it.
+const bodyHtml = (entry) =>
+  bodySegments(entry.summary)
+    .map((segment) => {
+      if (!segment.url) return esc(segment.text);
+      const source = (entry.sources ?? []).find((s) => s && s.url === segment.url);
+      const title = source && source.title ? ` title="${esc(source.title)}"` : "";
+      return `<a href="${esc(segment.url)}"${title} rel="noreferrer">${esc(segment.text)}</a>`;
+    })
+    .join("");
 
 // One list, no section split: a change announced for next year sits among the
 // ones already in force, and every entry says both dates the same way, whether
@@ -104,8 +109,7 @@ const entryHtml = (entry) => {
         <p class="when">be known from <time datetime="${esc(announced)}">${label(announced)}</time> &middot; takes effect on <time datetime="${esc(entry.date)}">${label(entry.date)}</time> ${status}${silent}</p>
         <h2><a href="#${esc(entry.id)}">${esc(entry.title)}</a></h2>
         <p class="tags"><span class="direction direction-${esc(entry.direction)}">${entry.direction === "up" ? "\u2191" : "\u2193"} ${esc(directionWord[entry.direction])}</span> <span class="provider">${esc(entry.provider_name)}</span> <span class="category">${esc(entry.category)}</span> <span class="severity severity-${esc(entry.severity)}">${esc(entry.severity)}</span></p>
-        <p class="summary">${esc(entry.summary)}</p>
-        <p class="sources">Sources: ${sourceLinks(entry)}</p>
+        <p class="summary">${bodyHtml(entry)}</p>
       </li>`;
 };
 
@@ -204,8 +208,7 @@ const html = `<!doctype html>
       .flag { border-color: #c9b98e; color: #7a5a12; }
       .note { color: #6b6562; }
       .summary { margin: 0 0 8px; }
-      .sources { margin: 0; font-size: 0.85rem; color: #6b6562; }
-      .sources a { color: #176b60; }
+      .summary a { color: #176b60; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
       .empty { display: none; padding: 24px 0; color: #6b6562; }
       .empty.shown { display: block; }
       footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e6e1db; font-size: 0.85rem; color: #6b6562; }
@@ -435,7 +438,7 @@ ${feedEntries
       <pubDate>${rfc822(announcedOf(e))}</pubDate>
       <category>${esc(e.category)}</category>
       <description>${esc(
-        `Known from ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${e.status !== "done" ? `, ${e.status}` : ""}. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
+        `Known from ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${bodyText(e.summary)} (${e.severity}${e.silent ? ", silent" : ""}${e.status !== "done" ? `, ${e.status}` : ""}. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
       )}</description>
     </item>`,
   )
@@ -455,7 +458,7 @@ const feed = {
     id: e.id,
     url: `${baseUrl}#${e.id}`,
     title: itemTitle(e),
-    content_text: `Known from ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${
+    content_text: `Known from ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${directionWord[e.direction].charAt(0).toUpperCase() + directionWord[e.direction].slice(1)} change. ${bodyText(e.summary)} (${e.severity}${e.silent ? ", silent" : ""}${
       e.status !== "done" ? `, ${e.status}` : ""
     }. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
     date_published: `${announcedOf(e)}T00:00:00Z`,

@@ -8,7 +8,7 @@
   "category": "model-feature",
   "direction": "down",
   "title": "OpenAI shuts down the Assistants API",
-  "summary": "The Assistants API is shut down, a year after the notice. The Responses API and the Conversations API are the replacements, with a migration guide. The notice followed the release of the Responses API in March 2025.",
+  "summary": "The Assistants API is shut down, [a year after the notice](https://platform.openai.com/docs/deprecations). The Responses API and the Conversations API are the replacements, with a migration guide. The notice followed the release of the Responses API in March 2025.",
   "severity": "major",
   "silent": false,
   "sources": [

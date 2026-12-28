@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "down",
   "title": "Gemini grounding switches from per-prompt to per-query billing",
-  "summary": "Alongside the Gemini 2.5 shutdown, Grounding with Google Search and Grounding with Google Maps on the 2.5 models moved from per-prompt to per-query billing, and one prompt can run several queries. A prompt that used to cost one search can now cost more than one. Google documents the counting rules under counting billed search queries.",
+  "summary": "Alongside the Gemini 2.5 shutdown, Grounding with Google Search and Grounding with Google Maps on the 2.5 models [moved from per-prompt to per-query billing](https://ai.google.dev/gemini-api/docs/deprecations), and one prompt can run several queries. A prompt that used to cost one search can now cost more than one. Google documents the counting rules under counting billed search queries.",
   "severity": "minor",
   "silent": false,
   "sources": [

@@ -2,6 +2,7 @@
 // data/entry.schema.json. No dependencies: run `node tools/validate.mjs`.
 
 import { readdirSync, readFileSync } from "node:fs";
+import { bodyLinks } from "./body.mjs";
 import { sourceLabels } from "./source_label.mjs";
 
 const DIR = new URL("../data/entries/", import.meta.url);
@@ -149,6 +150,29 @@ for (const file of files) {
     for (const [i, source] of entry.sources.entries()) {
       const publisher = String(source?.publisher ?? "").trim();
       if (publisher && labels[i] === publisher) fail(where, "a source link would read as its publisher alone");
+    }
+  }
+
+  // The body carries its links. Every claim that rests on a source links it on
+  // the words of the claim, and the card renders no separate sources line, so a
+  // source the body never links would never be visible to a reader.
+  if (typeof entry.summary === "string" && Array.isArray(entry.sources)) {
+    if (/\bSources:\s/.test(entry.summary)) fail(where, "the body carries its links inline, not a Sources: line");
+    const urls = new Set(entry.sources.map((source) => source?.url));
+    const linked = new Set();
+    for (const link of bodyLinks(entry.summary)) {
+      const text = link.text.trim();
+      if (!text) fail(where, "an inline link has no text");
+      if (!urls.has(link.url)) fail(where, `the body links a page that is not in sources: ${link.url}`);
+      const source = entry.sources.find((s) => s?.url === link.url);
+      const publisher = String(source?.publisher ?? "").trim();
+      if (publisher && text === publisher) fail(where, "an inline link reads as its publisher alone");
+      linked.add(link.url);
+    }
+    for (const source of entry.sources) {
+      if (source?.url && !linked.has(source.url)) {
+        fail(where, `a source is never linked in the body: ${source.url}`);
+      }
     }
   }
 

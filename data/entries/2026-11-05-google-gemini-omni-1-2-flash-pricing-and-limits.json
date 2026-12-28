@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "up",
   "title": "Gemini Omni 1.2 Flash arrives with 30% cheaper video output and doubled limits",
-  "summary": "Gemini Omni 1.2 Flash reached general availability with video output priced 30% lower at $12.00 per million tokens, and with the paid-tier rate limits doubled. It also extends generation to 15-second clips and improves character consistency across up to six reference images. Projects that stay on the older model see nothing until they move.",
+  "summary": "Gemini Omni 1.2 Flash [reached general availability](https://ai.google.dev/gemini-api/docs/changelog) with video output priced 30% lower at [$12.00 per million tokens](https://ai.google.dev/gemini-api/docs/pricing), and with the paid-tier rate limits doubled. It also extends generation to 15-second clips and improves character consistency across up to six reference images. Projects that stay on the older model see nothing until they move.",
   "severity": "patch",
   "silent": false,
   "sources": [

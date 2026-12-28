@@ -69,15 +69,21 @@ the body starts at the substance and never opens by repeating any of them: no
 "Google said on 5 December" and no "From 12 January 2027, ...". `tools/validate.mjs`
 fails an entry whose summary opens with its own date or with the publisher.
 
-A source link reads as the page's own title, not as the publisher, because two
-links to the same provider would otherwise read the same and a reader could not
-tell them apart. When every source on an entry comes from one publisher, the
-header already names it and the publisher is dropped from all the labels; the
-titles are what tell them apart. When the sources span publishers, the publisher
-follows the title in brackets, unless the title already names it.
-`tools/source_label.mjs` derives the labels, and the validator fails an entry
-where two sources would read the same, one would have no text, or one would read
-as the publisher alone.
+A source link lives in the body, on the words of the claim it backs, written
+`[claim words](url)`. There is no separate sources line: a reader sees which
+sentence depends on which page without matching a list up. Where one source
+backs a whole sentence the link sits on the clause that depends on it, not on the
+sentence's first word. An entry whose body does not say what a source added is
+rewritten to say it, or the source does not belong to the entry.
+
+The machine-readable `sources` array stays as it is: it is the record the
+validator checks, and the source's own title travels in the link's `title`
+attribute. `tools/body.mjs` parses the body, `tools/build_site.mjs` renders it,
+and the validator fails an entry that carries a source the body never links, a
+link to a page that is not in `sources`, an inline link with no text, or one that
+reads as its publisher alone. `tools/source_label.mjs` still derives the
+machine-level labels the validator compares, so two sources that would read the
+same are caught before either reaches a reader.
 
 ## Severity, in semver's shape
 

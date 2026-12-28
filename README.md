@@ -54,7 +54,9 @@ sign.
 
 ## Rules
 
-- **Proof required.** Every entry links at least one accepted source.
+- **Proof required.** Every entry links at least one accepted source. The link
+  sits in the body, on the words of the claim it backs, so the sentence shows
+  what it rests on; there is no separate sources list to match up.
 - **No deletions.** A reversal is logged as a new event that references the
   previous one.
 

@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "down",
   "title": "Gemini 4 cache writes start costing 1.25x the base input rate",
-  "summary": "Cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate. In exchange, prompt caching gets a default minimum 5-minute TTL for the 95% read discount (0.05x). Projects can opt out of cache writes ahead of time.",
+  "summary": "Cache writes on all Gemini 4 models [cost 1.25x the service tier's base input rate](https://ai.google.dev/gemini-api/docs/pricing). In exchange, prompt caching gets a [default minimum 5-minute TTL](https://ai.google.dev/gemini-api/docs/changelog) for the 95% read discount (0.05x). Projects can opt out of cache writes ahead of time.",
   "severity": "minor",
   "silent": false,
   "sources": [

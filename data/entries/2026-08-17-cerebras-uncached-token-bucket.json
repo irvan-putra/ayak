@@ -8,7 +8,7 @@
   "category": "rate-limit",
   "direction": "down",
   "title": "Cerebras splits token limits into uncached and total buckets",
-  "summary": "Rate limiting moved to two buckets: every organization has an uncached token limit and a separate total token limit, and cached tokens no longer count toward the uncached budget. 429 errors now say which bucket was exceeded. The rollout was gradual rather than a single switch.",
+  "summary": "Rate limiting moved to two buckets: [every organization has an uncached token limit and a separate total token limit](https://inference-docs.cerebras.ai/support/change-log), and cached tokens no longer count toward the uncached budget. 429 errors now say which bucket was exceeded. The rollout was gradual rather than a single switch.",
   "severity": "minor",
   "silent": false,
   "sources": [

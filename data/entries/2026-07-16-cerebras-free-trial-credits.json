@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "down",
   "title": "Cerebras free access becomes a $5 credit trial tied to a payment method",
-  "summary": "New Cerebras accounts now receive $5 in free credits only after adding a verified payment method, and the credits expire 30 days after Cerebras grants them. Nothing is charged unless the account buys more credits, and the first pay-as-you-go purchase moves it to the Developer tier, which raises rate limits and removes the hourly and daily token caps.",
+  "summary": "New Cerebras accounts now [receive $5 in free credits](https://inference-docs.cerebras.ai/support/change-log) only after adding a verified payment method, and the credits expire 30 days after Cerebras grants them. Nothing is charged unless the account buys more credits, and the first pay-as-you-go purchase moves it to the Developer tier, which raises rate limits and removes the hourly and daily token caps.",
   "severity": "patch",
   "silent": false,
   "sources": [

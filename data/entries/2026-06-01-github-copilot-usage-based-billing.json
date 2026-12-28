@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "down",
   "title": "GitHub Copilot moves every plan to usage-based billing in AI Credits",
-  "summary": "All Copilot plans bill on GitHub AI Credits instead of premium requests. Each plan carries a monthly included allowance, extra spend needs an additional budget, and Copilot code review also consumes GitHub Actions minutes on top of AI Credits. Annual Pro and Pro+ subscribers can stay on request-based billing until their plan ends, then drop to Copilot Free.",
+  "summary": "All Copilot plans [bill on GitHub AI Credits](https://blog.github.com/changelog/2026-06-01-updates-to-github-copilot-billing-and-plans/) instead of premium requests. Each plan carries a monthly included allowance, extra spend needs an additional budget, and Copilot code review also consumes GitHub Actions minutes on top of AI Credits. [Annual Pro and Pro+ subscribers](https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing) can stay on request-based billing until their plan ends, then drop to Copilot Free.",
   "severity": "minor",
   "silent": false,
   "sources": [

@@ -8,7 +8,7 @@
   "category": "rate-limit",
   "direction": "up",
   "title": "Cerebras raises the pay-as-you-go rate limits for Inkling 2 Small",
-  "summary": "Pay as You Go limits for Inkling 2 Small rose to 750 requests per minute, 150K uncached tokens per minute and 750K total tokens per minute. The Free Trial limits were left alone, so the increase reaches paying developers only.",
+  "summary": "Pay as You Go limits for Inkling 2 Small [rose to 750 requests per minute](https://inference-docs.cerebras.ai/support/change-log), 150K uncached tokens per minute and 750K total tokens per minute. The [Free Trial limits](https://inference-docs.cerebras.ai/support/rate-limits) were left alone, so the increase reaches paying developers only.",
   "severity": "minor",
   "silent": false,
   "sources": [

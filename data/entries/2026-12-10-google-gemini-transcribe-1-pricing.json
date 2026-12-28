@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "up",
   "title": "Gemini Transcribe 1 prices audio transcription 37% below the model it replaces",
-  "summary": "Gemini Transcribe 1 shipped as a drop-in replacement for gemini-3.5-transcribe at 37% lower paid-tier pricing: $1.25 per million audio input tokens and $7.50 per million text output tokens, about $0.0032 a minute. It takes up to 8 hours of audio per request, adds word-level timestamps, speaker diarization for up to 15 minutes and a 1,000-term custom vocabulary. The saving only lands when a project switches model strings.",
+  "summary": "Gemini Transcribe 1 [shipped as a drop-in replacement](https://ai.google.dev/gemini-api/docs/changelog) for gemini-3.5-transcribe at [37% lower paid-tier pricing](https://ai.google.dev/gemini-api/docs/pricing): $1.25 per million audio input tokens and $7.50 per million text output tokens, about $0.0032 a minute. It takes up to 8 hours of audio per request, adds word-level timestamps, speaker diarization for up to 15 minutes and a 1,000-term custom vocabulary. The saving only lands when a project switches model strings.",
   "severity": "patch",
   "silent": false,
   "sources": [

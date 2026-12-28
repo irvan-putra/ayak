@@ -96,7 +96,7 @@
       "type": "string",
       "minLength": 40,
       "maxLength": 900,
-      "description": "The body. It starts at the substance: never the date the change became known, the effective date or the publisher, because the card's header already carries those, along with the direction and the tags."
+      "description": "The body. It starts at the substance: never the date the change became known, the effective date or the publisher, because the card's header already carries those, along with the direction and the tags. It carries its own links: each claim that rests on a source links it on the words of that claim, written [claim words](url), and every source in sources is linked at least once. The card renders no separate sources line, so the link text is the claim and the source's title travels in the link's title attribute."
     },
     "severity": {
       "type": "string",
