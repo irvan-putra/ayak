@@ -551,6 +551,37 @@ const monthRows = months.map((month) => {
 const monthMax = Math.max(1, ...monthRows.map((row) => row.total));
 const monthLabel = (month) => `${MONTHS[Number(month.slice(5, 7)) - 1]} ${month.slice(2, 4)}`;
 
+// Breaks per provider per quarter. Quarters with no entry are left out of each
+// row rather than drawn as zero, and the row says so, because two to five
+// entries in a quarter cannot carry a trend and a chart would imply one.
+const quarters = (() => {
+  const seen = entries.map((entry) => {
+    const year = entry.date.slice(0, 4);
+    return `${year}-Q${Math.floor((Number(entry.date.slice(5, 7)) - 1) / 3) + 1}`;
+  });
+  return [...new Set(seen)].sort();
+})();
+const quarterLabel = (quarter) => {
+  const [year, q] = quarter.split("-");
+  return `${q} ${year.slice(2)}`;
+};
+const providerRows = [...new Set(entries.map((entry) => entry.provider_name))]
+  .map((provider) => {
+    const mine = entries.filter((entry) => entry.provider_name === provider);
+    const byQuarter = quarters
+      .map((quarter) => ({
+        quarter,
+        count: mine.filter((entry) => {
+          const year = entry.date.slice(0, 4);
+          const q = `Q${Math.floor((Number(entry.date.slice(5, 7)) - 1) / 3) + 1}`;
+          return `${year}-${q}` === quarter;
+        }).length,
+      }))
+      .filter((row) => row.count > 0);
+    return { provider, total: mine.length, byQuarter };
+  })
+  .sort((a, b) => b.total - a.total || a.provider.localeCompare(b.provider));
+
 const patternsHtml = `<!doctype html>
 <html lang="en">
   <head>
@@ -568,6 +599,7 @@ const patternsHtml = `<!doctype html>
       }
       main { max-width: 780px; margin: 0 auto; padding: 8px 20px 64px; }
       h1 { font-size: 1.15rem; margin: 18px 0 6px; }
+      h2.section { font-size: 1.15rem; margin: 34px 0 6px; }
       p { margin: 0 0 10px; }
       .lede { color: #6b6562; font-size: 0.9rem; }
       figure { margin: 18px 0 8px; }
@@ -603,7 +635,7 @@ ${kindCounts
           ${Math.round((kindCounts.reduce((n, r) => n + (r.kind.startsWith("official") ? r.count : 0), 0) / sourceTotal) * 100)}% of sources are the provider's own pages, ${Math.round((kindCounts.filter((r) => !r.kind.startsWith("official")).reduce((n, r) => n + r.count, 0) / sourceTotal) * 100)}% are outside them. A change found outside the provider's own pages is the closest thing the log has to a silent one.
         </figcaption>
       </figure>
-      <h1 style="margin-top:34px">Entries per month</h1>
+      <h2 class="section">Entries per month</h2>
       <p class="lede">
         ${entries.length} entries between ${monthLabel(monthRows[0].month)} and ${monthLabel(monthRows[monthRows.length - 1].month)}, split into downward and upward. A quiet month means nothing changed only if a sweep happened in it: the log says when the 28 pages were last read at the top of the timeline, and one quiet month without a sweep reads as nobody looked.
       </p>
@@ -618,6 +650,24 @@ ${monthRows
   .join("\n")}
         <figcaption>
           The tallest month is ${monthMax} entries. Upward entries are counted in the same bar; the log has ${entries.filter((e) => e.direction === "up").length} upward against ${entries.filter((e) => e.direction === "down").length} downward overall.
+        </figcaption>
+      </figure>
+      <h2 class="section">Breaks per provider per quarter</h2>
+      <p class="lede">
+        Entries per provider, by the quarter the change took effect in. Quarters with no entry are left out of the row rather than drawn as a zero, and the counts are two to five per provider-quarter, so this is a record of when things happened, not a trend: with 32 entries a rising line is one entry.
+      </p>
+      <figure>
+${providerRows
+  .map(
+    (row) => `        <div class="bar">
+          <div class="row"><span class="label">${esc(row.provider)}</span><span class="num">${row.total}</span></div>
+          <div class="track"><div class="fill" style="width:${Math.round((row.total / providerRows[0].total) * 100)}%"></div></div>
+          <div class="num">${row.byQuarter.map((q) => `${esc(quarterLabel(q.quarter))} &middot; ${q.count}`).join(" &nbsp; ")}</div>
+        </div>`,
+  )
+  .join("\n")}
+        <figcaption>
+          ${providerRows.length} providers, ${quarters.length} quarters from ${esc(quarterLabel(quarters[0]))} to ${esc(quarterLabel(quarters[quarters.length - 1]))}. Google's ${providerRows[0].total} entries sit mostly in one quarter, which is what a backfill looks like rather than a habit.
         </figcaption>
       </figure>
       <p>
