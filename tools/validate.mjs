@@ -185,6 +185,15 @@ for (const file of files) {
     }
   }
 
+  // An entry does not go stale in silence. Once its date has passed it has to say
+  // what happened - done, cancelled or replaced - rather than sit on "announced"
+  // and keep implying the change is still to come. The weekly workflow runs this
+  // check too, so it fires on a quiet week.
+  const today = new Date().toISOString().slice(0, 10);
+  if (entry.status === "announced" && isDate(entry.date) && entry.date < today) {
+    fail(where, `its date (${entry.date}) has passed and it still reads announced: resolve it to done, cancelled or replaced`);
+  }
+
   if (!Array.isArray(entry.tags) || entry.tags.some((t) => !isTag(t))) fail(where, "tags must be lowercase ids, dots allowed");
   if (Array.isArray(entry.tags) && new Set(entry.tags).size !== entry.tags.length) fail(where, "tags must be unique");
 

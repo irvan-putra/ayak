@@ -22,3 +22,8 @@ jobs:
           node-version: 20
       - name: Every watched page answers
         run: node tools/check_watchlist.mjs
+      # The weekly run is also where an entry that has gone stale is noticed: a
+      # change whose date passed while it still reads "announced" fails here,
+      # without waiting for the next push.
+      - name: No entry has gone stale
+        run: node tools/validate.mjs

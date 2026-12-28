@@ -194,6 +194,25 @@ The sweep is a checklist, not a crawler: the point is to read the dated entries
 and copy the numbers, not to detect a diff. Each entry takes a few minutes, and a
 quiet week produces nothing.
 
+## Whether the log is still current
+
+A log that only grows when someone remembers is the thing this exists to avoid,
+so freshness is checked rather than assumed:
+
+- `tools/validate.mjs` fails an entry that still reads `announced` after its
+  date has passed. A change that was due has to resolve to `done`, `cancelled`
+  or `replaced`, so the log never implies a date that has already gone by.
+- That check also runs in `.github/workflows/watchlist.yml`, weekly, so a quiet
+  week still surfaces a stale entry without waiting for a push.
+- `tools/check_watchlist.mjs` warns when a watched page has not been read in 21
+  days. A warning does not fail the job, so a skipped sweep shows as a yellow
+  run rather than a red one; `last_reviewed` on the watchlist is the record of
+  the last full pass.
+
+What no check settles: whether a provider changed its terms without an entry
+being added. That needs the weekly read of the 28 pages, and it is the one part
+of the log that depends on a person doing it.
+
 ## The site, the feeds and the address
 
 Built. `tools/build_site.mjs` reads `data/entries/` and `site.config.json` and
