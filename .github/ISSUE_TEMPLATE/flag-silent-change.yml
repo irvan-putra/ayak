@@ -4,7 +4,7 @@ title: "[silent] "
 body:
   - type: markdown
     attributes:
-      value: For changes with no official notice. A silent change needs a verified community confirmation before it can be logged.
+      value: For changes with no official notice. One accepted source is enough: a docs diff, a journalist report, or a community confirmation.
   - type: input
     id: provider
     attributes:
@@ -50,6 +50,6 @@ body:
     id: confirmation
     attributes:
       label: Community confirmation
-      description: Who else saw the same change, and where. Required for a silent change that had no official notice.
+      description: Who else saw the same change, and where. Use this when a community confirmation is the evidence you have.
     validations:
       required: true

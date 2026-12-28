@@ -13,7 +13,7 @@ The old state, the new state, and who it affects.
 
 At least one accepted source: an official blog, changelog or docs diff; an
 official post by a provider employee; a report from a trusted tech journalist;
-or, for a silent change, a verified community confirmation.
+or, for a silent change, a journalist report or a community confirmation.
 
 - https://
 

@@ -30,9 +30,10 @@ Every entry links at least one accepted source:
 - for a change with no official notice, verified community confirmations.
 
 A **silent** change is one where the provider published no notice: the entry sets
-`"silent": true` and rests on a docs diff, a journalist report, or two independent
-community confirmations. One developer saying a limit feels lower is not enough. If
-only one source exists, the change waits.
+`"silent": true` and rests on one accepted source, either a docs diff, a journalist
+report, or a verified community confirmation. One report is enough (Irvan's call, 28
+December 2026). The entry still records the sentence it rests on, and a single
+developer saying a limit feels lower does not count as a confirmation.
 
 The source must show the claim. Open the page, find the sentence or the table row,
 and record the day you did it in `retrieved`. A link that only shows the current state

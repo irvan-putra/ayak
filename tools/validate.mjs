@@ -116,11 +116,11 @@ entries.forEach((entry, index) => {
     }
   });
 
-  // A silent change cannot rest on an official notice; it needs a docs diff, a report or confirmations.
+  // A silent change cannot rest on an official notice; it needs a docs diff, a report or a confirmation.
   if (entry.silent === true && kinds.length > 0) {
     const silentKinds = kinds.filter((k) => ["official-docs", "journalist", "community"].includes(k));
     if (silentKinds.length === 0) {
-      fail(where, "a silent entry needs a docs diff, a journalist report or community confirmations");
+      fail(where, "a silent entry needs a docs diff, a journalist report or a community confirmation");
     }
   }
 

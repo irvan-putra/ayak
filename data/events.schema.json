@@ -127,7 +127,7 @@
         },
         "silent": {
           "type": "boolean",
-          "description": "True when the provider published no notice: the change is known from a docs diff, a journalist report or community confirmations."
+          "description": "True when the provider published no notice: the change is known from a docs diff, a journalist report or a community confirmation."
         },
         "sources": {
           "type": "array",
@@ -210,7 +210,7 @@
             "journalist",
             "community"
           ],
-          "description": "Accepted kinds. community is only allowed for a silent change, and only next to a second confirmation."
+          "description": "Accepted kinds. A silent change may rest on official-docs, journalist or community; one source is enough."
         },
         "publisher": {
           "type": "string",
