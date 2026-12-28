@@ -211,6 +211,11 @@ the publish.
 - One list, no sections: a change announced for next year sits among the ones
   already in force, and every entry says both dates the same way, "be known from X"
   and "takes effect on Y".
+- A last-updated line sits at the top of the page, above the filters: "Last
+  updated 28 Dec 2026 14:36 WIB". It is stamped by the build from its own clock
+  in Asia/Jakarta, not typed in, so it cannot go stale, and it answers the
+  question a reader has - how fresh is this page - rather than when the newest
+  entry landed.
 - The sort covers both dates in both directions, and severity in both directions.
   Its internal query values keep the older `announced-` prefix so links shared
   before the wording change still resolve.

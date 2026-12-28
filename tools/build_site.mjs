@@ -52,6 +52,24 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+// The page says how fresh it is: the build's own clock, in Irvan's timezone, so
+// the line cannot go stale the way a hand-typed date would.
+const builtAt = new Date();
+const stampParts = Object.fromEntries(
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Jakarta",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  })
+    .formatToParts(builtAt)
+    .map((part) => [part.type, part.value]),
+);
+const builtStamp = `${stampParts.day} ${stampParts.month} ${stampParts.year} ${stampParts.hour}:${stampParts.minute} WIB`;
+
 const categories = [
   { value: "rate-limit", label: "rate limits" },
   { value: "pricing-tier", label: "pricing" },
@@ -156,6 +174,7 @@ const html = `<!doctype html>
         overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
       }
 
+      .updated { margin: 12px 0 0; font-size: 0.72rem; color: #6b6562; }
       .filters { margin: 10px 0 4px; padding: 2px 8px 4px; background: #fffdfa; border: 1px solid #e6e1db; border-radius: 10px; }
       /* One row per group: the name at the row start, chips after it, wrapping
          only when they have to. The 40px height is the tap target. */
@@ -221,6 +240,7 @@ const html = `<!doctype html>
   <body>
     <main>
       <h1 class="sr-only">${esc(siteTitle)} - ${esc(description)}</h1>
+      <p class="updated">Last updated <time datetime="${builtAt.toISOString()}">${esc(builtStamp)}</time></p>
 
       <form class="filters" id="filters">
 ${checkGroup("direction-checks", "Direction", directions)}
