@@ -21,6 +21,10 @@ const siteTitle = config.title || "ayak";
 const description =
   "A timeline of breaking changes across AI providers: rate limits, pricing and credits, model deprecations, and policy resets.";
 
+// The day a change became public. Older entries predate the field, so an entry
+// without one was announced the day it took effect.
+const announcedOf = (entry) => entry.announced || entry.date;
+
 const dir = new URL("data/entries/", ROOT);
 const entries = readdirSync(dir)
   .filter((f) => f.endsWith(".json"))
@@ -31,7 +35,9 @@ const inForce = entries.filter((e) => e.status !== "announced");
 const upcoming = entries
   .filter((e) => e.status === "announced")
   .sort((a, b) => a.date.localeCompare(b.date));
-const feedEntries = [...inForce, ...upcoming];
+const feedEntries = [...entries].sort((a, b) =>
+  announcedOf(b) === announcedOf(a) ? a.id.localeCompare(b.id) : announcedOf(b).localeCompare(announcedOf(a)),
+);
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const label = (iso) => {
@@ -66,13 +72,11 @@ const itemTitle = (entry) =>
 const sourceLinks = (entry) =>
   entry.sources.map((s) => `<a href="${esc(s.url)}" rel="noreferrer">${esc(s.publisher)}</a>`).join(", ");
 
+// One list, no section split: a change announced for next year sits among the
+// ones already in force, and every entry says both dates the same way, whether
+// the effect date is past or still to come.
 const entryHtml = (entry) => {
-  const due = entry.status === "announced" ? "due " : "";
-  const noticeWord = entry.status === "announced" ? "notice" : "announced";
-  const announced =
-    entry.announced && entry.announced !== entry.date
-      ? `<span class="note">${noticeWord} ${label(entry.announced)}</span>`
-      : "";
+  const announced = announcedOf(entry);
   const status =
     entry.status === "cancelled" || entry.status === "replaced" || entry.status === "reversed"
       ? `<span class="status">${esc(entry.status)}</span>`
@@ -80,13 +84,14 @@ const entryHtml = (entry) => {
   const silent = entry.silent ? `<span class="flag">silent</span>` : "";
   return `      <li class="entry" id="${esc(entry.id)}"
           data-date="${esc(entry.date)}"
+          data-announced="${esc(announced)}"
           data-provider="${esc(entry.provider)}"
           data-category="${esc(entry.category)}"
           data-severity="${esc(entry.severity)}"
           data-silent="${entry.silent ? "yes" : "no"}">
-        <p class="when">${due}<time datetime="${esc(entry.date)}">${label(entry.date)}</time> ${status}${silent} ${announced}</p>
+        <p class="when">announced on <time datetime="${esc(announced)}">${label(announced)}</time> &middot; takes effect on <time datetime="${esc(entry.date)}">${label(entry.date)}</time> ${status}${silent}</p>
         <h2><a href="#${esc(entry.id)}">${esc(entry.title)}</a></h2>
-        <p class="tags"><span class="provider">${esc(entry.provider_name)}</span> <span class="category">${esc(entry.category)}</span> <span class="severity severity-${esc(entry.severity)}">${esc(entry.severity)}</span> ${announced}</p>
+        <p class="tags"><span class="provider">${esc(entry.provider_name)}</span> <span class="category">${esc(entry.category)}</span> <span class="severity severity-${esc(entry.severity)}">${esc(entry.severity)}</span></p>
         <p class="summary">${esc(entry.summary)}</p>
         <p class="sources">Sources: ${sourceLinks(entry)}</p>
       </li>`;
@@ -144,7 +149,7 @@ const html = `<!doctype html>
       .chip input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
       .chip span {
         display: inline-flex; align-items: center; padding: 5px 8px;
-        font-size: 0.72rem; line-height: 1.1; color: #3a3532; white-space: nowrap;
+        font-size: 0.7rem; line-height: 1.1; color: #3a3532; white-space: nowrap;
         background: #fff; border: 1px solid #ddd6cf; border-radius: 999px;
       }
       .chip input:checked + span { background: #176b60; border-color: #176b60; color: #fff; }
@@ -156,10 +161,7 @@ const html = `<!doctype html>
       #clear { flex: none; font-size: 0.74rem; color: #176b60; }
       .state a { color: #176b60; }
 
-      .group-title { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b6562; margin: 28px 0 4px; }
-      .group-title span { text-transform: none; letter-spacing: 0; font-weight: 400; }
-      section[hidden] { display: none; }
-      ol.timeline { list-style: none; margin: 0; padding: 0; }
+      ol.timeline { list-style: none; margin: 10px 0 0; padding: 0; }
       .entry { padding: 20px 0; border-top: 1px solid #e6e1db; }
       .entry .when { margin: 0 0 4px; font-size: 0.85rem; color: #6b6562; font-variant-numeric: tabular-nums; }
       .entry h2 { font-size: 1.15rem; margin: 0 0 6px; line-height: 1.35; }
@@ -214,8 +216,10 @@ ${checkGroup(
   "Severity",
   severities.map((s) => ({ value: s, text: s })),
   `          <select id="sort" class="sort" aria-label="Sort order">
-            <option value="date">Newest first</option>
-            <option value="date-asc">Oldest first</option>
+            <option value="effect-desc">Latest effect</option>
+            <option value="effect-asc">Soonest effect</option>
+            <option value="announced-desc">Newest announced</option>
+            <option value="announced-asc">Oldest announced</option>
             <option value="severity">Most severe</option>
             <option value="severity-asc">Least severe</option>
           </select>`,
@@ -227,19 +231,9 @@ ${checkGroup(
         </div>
       </form>
 
-      <section class="group-section" id="upcoming">
-        <h2 class="group-title">Announced, not yet in effect <span>soonest first</span></h2>
-        <ol class="timeline">
-${upcoming.map(entryHtml).join("\n")}
-        </ol>
-      </section>
-
-      <section class="group-section" id="in-force">
-        <h2 class="group-title">In force <span id="sort-note">newest first</span></h2>
-        <ol class="timeline">
-${inForce.map(entryHtml).join("\n")}
-        </ol>
-      </section>
+      <ol class="timeline" id="timeline">
+${entries.map(entryHtml).join("\n")}
+      </ol>
       <p class="empty" id="empty">No entry matches these filters.</p>
 
       <footer>
@@ -259,13 +253,9 @@ ${inForce.map(entryHtml).join("\n")}
         const sort = document.getElementById("sort");
         const state = document.getElementById("state");
         const empty = document.getElementById("empty");
-        const sortNote = document.getElementById("sort-note");
+        const list = document.getElementById("timeline");
         const items = [...document.querySelectorAll(".entry")];
         const total = items.length;
-        const sections = {
-          upcoming: document.getElementById("upcoming"),
-          inForce: document.getElementById("in-force"),
-        };
         const categoryWords = {
           "rate-limit": "rate limits",
           "pricing-tier": "pricing",
@@ -273,12 +263,15 @@ ${inForce.map(entryHtml).join("\n")}
           "policy-tos": "policy",
         };
         const sortWords = {
-          date: "newest first",
-          "date-asc": "oldest first",
+          "effect-desc": "latest to take effect",
+          "effect-asc": "soonest to take effect",
+          "announced-desc": "newest announced",
+          "announced-asc": "oldest announced",
           severity: "most severe",
           "severity-asc": "least severe",
         };
-        const sortNoteText = (word) => (word.endsWith("first") ? word : word + " first");
+        // Links shared before the flat list used date / date-asc.
+        const sortAliases = { date: "effect-desc", "date-asc": "effect-asc" };
         const severityRank = { major: 0, minor: 1, patch: 2 };
 
         const boxes = (group) => [...groups[group].querySelectorAll("input")];
@@ -293,21 +286,27 @@ ${inForce.map(entryHtml).join("\n")}
           return words.slice(0, -1).join(", ") + " and " + words[words.length - 1];
         };
 
-        const sortSection = (section) => {
-          if (!section) return;
-          const list = section.querySelector("ol");
+        const sortList = () => {
           const rows = [...list.children];
-          const byDate = (a, b) => b.dataset.date.localeCompare(a.dataset.date);
           const order = sort.value;
+          const byEffectDesc = (a, b) => b.dataset.date.localeCompare(a.dataset.date);
+          const byAnnouncedDesc = (a, b) => b.dataset.announced.localeCompare(a.dataset.announced);
           rows.sort((a, b) => {
             if (order === "severity" || order === "severity-asc") {
               const step = order === "severity" ? 1 : -1;
               const bySeverity = (severityRank[a.dataset.severity] - severityRank[b.dataset.severity]) * step;
-              if (bySeverity !== 0) return bySeverity;
-              return byDate(a, b);
+              return bySeverity !== 0 ? bySeverity : byEffectDesc(a, b);
             }
-            if (order === "date-asc") return a.dataset.date.localeCompare(b.dataset.date);
-            return byDate(a, b);
+            if (order === "announced-desc" || order === "announced-asc") {
+              const step = order === "announced-desc" ? -1 : 1;
+              const byAnnounced = a.dataset.announced.localeCompare(b.dataset.announced) * step;
+              return byAnnounced !== 0 ? byAnnounced : byEffectDesc(a, b);
+            }
+            if (order === "effect-asc") {
+              const byEffect = a.dataset.date.localeCompare(b.dataset.date);
+              return byEffect !== 0 ? byEffect : byAnnouncedDesc(a, b);
+            }
+            return byEffectDesc(a, b);
           });
           for (const row of rows) list.append(row);
         };
@@ -319,7 +318,7 @@ ${inForce.map(entryHtml).join("\n")}
             if (values.length && values.length < boxes(group).length) next.set(group, values.join(","));
           }
           if (silent.checked) next.set("silent", "1");
-          if (sort.value !== "date") next.set("sort", sort.value);
+          if (sort.value !== "effect-desc") next.set("sort", sort.value);
           const query = next.toString();
           try {
             history.replaceState(null, "", query ? "?" + query : location.pathname);
@@ -344,9 +343,6 @@ ${inForce.map(entryHtml).join("\n")}
             item.hidden = !ok;
             if (ok) shown += 1;
           }
-          for (const section of Object.values(sections)) {
-            section.hidden = ![...section.querySelectorAll(".entry")].some((item) => !item.hidden);
-          }
           empty.classList.toggle("shown", shown === 0);
 
           const parts = [];
@@ -366,10 +362,8 @@ ${inForce.map(entryHtml).join("\n")}
           bits.push("sources linked");
           // Break at the separators only, never inside a clause.
           state.textContent = bits.map((bit) => bit.replace(/ /g, "\u00a0")).join(" \u00b7 ");
-          sortNote.textContent = sortNoteText(sortWords[sort.value]);
 
-          // The announced list keeps its own order: soonest deadline first.
-          sortSection(sections.inForce);
+          sortList();
           writeUrl();
         };
 
@@ -380,8 +374,8 @@ ${inForce.map(entryHtml).join("\n")}
             for (const box of boxes(group)) box.checked = values.includes(box.value);
           }
           silent.checked = params.get("silent") === "1";
-          const wanted = params.get("sort");
-          sort.value = sortWords[wanted] ? wanted : "date";
+          const wanted = sortAliases[params.get("sort")] || params.get("sort");
+          sort.value = sortWords[wanted] ? wanted : "effect-desc";
         };
 
         document.getElementById("filters").addEventListener("change", apply);
@@ -413,10 +407,10 @@ ${feedEntries
       <title>${esc(itemTitle(e))}</title>
       <link>${esc(`${baseUrl}#${e.id}`)}</link>
       <guid isPermaLink="false">${esc(e.id)}</guid>
-      <pubDate>${rfc822(e.date)}</pubDate>
+      <pubDate>${rfc822(announcedOf(e))}</pubDate>
       <category>${esc(e.category)}</category>
       <description>${esc(
-        `${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${e.status !== "done" ? `, ${e.status}` : ""}. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
+        `Announced ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${e.status !== "done" ? `, ${e.status}` : ""}. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
       )}</description>
     </item>`,
   )
@@ -436,10 +430,10 @@ const feed = {
     id: e.id,
     url: `${baseUrl}#${e.id}`,
     title: itemTitle(e),
-    content_text: `${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${
+    content_text: `Announced ${label(announcedOf(e))}, takes effect ${label(e.date)}. ${e.summary} (${e.severity}${e.silent ? ", silent" : ""}${
       e.status !== "done" ? `, ${e.status}` : ""
     }. Sources: ${e.sources.map((s) => s.url).join(" ")})`,
-    date_published: `${e.date}T00:00:00Z`,
+    date_published: `${announcedOf(e)}T00:00:00Z`,
     tags: [e.category, e.severity, e.provider, ...(e.silent ? ["silent"] : [])],
   })),
 };
