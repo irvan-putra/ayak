@@ -5,6 +5,10 @@
 // edits that one file points the site, the permalinks and both feeds at its own
 // domain. Links inside the page itself are relative, so it also works under
 // github.io/<repo>/.
+//
+// The filters follow the shape Irvan settled on in singgah: always-visible
+// checkbox groups, a plain-words line saying what is active, and every choice
+// written into the query string so a filtered view can be linked.
 
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
@@ -23,6 +27,12 @@ const entries = readdirSync(dir)
   .map((f) => JSON.parse(readFileSync(new URL(f, dir), "utf8")))
   .sort((a, b) => (a.date === b.date ? a.id.localeCompare(b.id) : b.date.localeCompare(a.date)));
 
+const inForce = entries.filter((e) => e.status !== "announced");
+const upcoming = entries
+  .filter((e) => e.status === "announced")
+  .sort((a, b) => a.date.localeCompare(b.date));
+const feedEntries = [...inForce, ...upcoming];
+
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const label = (iso) => {
   const [y, m, d] = iso.split("-").map(Number);
@@ -35,27 +45,18 @@ const esc = (s) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const inForce = entries.filter((e) => e.status !== "announced");
-const upcoming = entries
-  .filter((e) => e.status === "announced")
-  .sort((a, b) => a.date.localeCompare(b.date));
-const feedEntries = [...inForce, ...upcoming];
-
-const categories = ["rate-limit", "pricing-tier", "model-feature", "policy-tos"];
+const categories = [
+  { value: "rate-limit", label: "rate limits" },
+  { value: "pricing-tier", label: "pricing and credits" },
+  { value: "model-feature", label: "models and features" },
+  { value: "policy-tos", label: "policy and data" },
+];
 const severities = ["major", "minor", "patch"];
-const providers = [...new Set(entries.map((e) => e.provider_name))].sort((a, b) =>
-  a.localeCompare(b),
-);
-
-const options = (values, current) =>
-  values
-    .map((v) => {
-      const value = typeof v === "string" ? v : v.value;
-      const text = typeof v === "string" ? v : v.text;
-      const selected = value === current ? " selected" : "";
-      return `<option value="${esc(value)}"${selected}>${esc(text)}</option>`;
-    })
-    .join("\n            ");
+const providerMap = new Map();
+for (const entry of entries) providerMap.set(entry.provider, entry.provider_name);
+const providers = [...providerMap]
+  .map(([value, text]) => ({ value, text }))
+  .sort((a, b) => a.text.localeCompare(b.text));
 
 const itemTitle = (entry) =>
   entry.title.toLowerCase().startsWith(entry.provider_name.toLowerCase())
@@ -63,12 +64,7 @@ const itemTitle = (entry) =>
     : `${entry.provider_name}: ${entry.title}`;
 
 const sourceLinks = (entry) =>
-  entry.sources
-    .map(
-      (s) =>
-        `<a href="${esc(s.url)}" rel="noreferrer">${esc(s.publisher)}</a>`,
-    )
-    .join(", ");
+  entry.sources.map((s) => `<a href="${esc(s.url)}" rel="noreferrer">${esc(s.publisher)}</a>`).join(", ");
 
 const entryHtml = (entry) => {
   const due = entry.status === "announced" ? "due " : "";
@@ -83,6 +79,7 @@ const entryHtml = (entry) => {
       : "";
   const silent = entry.silent ? `<span class="flag">silent</span>` : "";
   return `      <li class="entry" id="${esc(entry.id)}"
+          data-date="${esc(entry.date)}"
           data-provider="${esc(entry.provider)}"
           data-category="${esc(entry.category)}"
           data-severity="${esc(entry.severity)}"
@@ -94,6 +91,17 @@ const entryHtml = (entry) => {
         <p class="sources">Sources: ${sourceLinks(entry)}</p>
       </li>`;
 };
+
+const checkGroup = (id, legend, items) => `        <fieldset class="group">
+          <legend>${esc(legend)}</legend>
+          <div class="checks" id="${id}">
+${items
+  .map(
+    (item) => `            <label><input type="checkbox" value="${esc(item.value)}" /> ${esc(item.text)}</label>`,
+  )
+  .join("\n")}
+          </div>
+        </fieldset>`;
 
 const html = `<!doctype html>
 <html lang="en">
@@ -118,25 +126,23 @@ const html = `<!doctype html>
       header p { margin: 0 0 8px; }
       .lede { font-size: 1.05rem; color: #4a4543; max-width: 60ch; }
       .meta { color: #6b6562; font-size: 0.9rem; }
-      .filters {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px 16px;
-        align-items: end;
-        margin: 24px 0 8px;
-        padding: 14px;
-        background: #fffdfa;
-        border: 1px solid #e6e1db;
-        border-radius: 12px;
-      }
-      .filters label { display: flex; flex-direction: column; gap: 4px; font-size: 0.8rem; color: #6b6562; }
-      .filters select { font: inherit; padding: 7px 9px; border: 1px solid #d8d2cb; border-radius: 8px; background: #fff; min-height: 40px; }
-      .filters .check { flex-direction: row; align-items: center; gap: 8px; font-size: 0.9rem; color: #23201f; min-height: 40px; }
-      .filters .check input { width: 18px; height: 18px; }
-      .filters .clear { margin-left: auto; font-size: 0.9rem; color: #176b60; }
-      .count { color: #6b6562; font-size: 0.9rem; margin: 0 0 8px; }
+
+      .filters { margin: 24px 0 10px; padding: 12px 14px; background: #fffdfa; border: 1px solid #e6e1db; border-radius: 12px; }
+      .group { margin: 0; padding: 0; border: 0; }
+      .group + .group { margin-top: 10px; }
+      .group legend { padding: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b6562; }
+      .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; }
+      .checks label { display: flex; align-items: center; gap: 6px; font-size: 0.92rem; min-height: 32px; }
+      .checks input, .extras input { width: 17px; height: 17px; margin: 0; }
+      .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee8e1; }
+      .extras label { display: flex; align-items: center; gap: 7px; font-size: 0.92rem; min-height: 36px; }
+      .extras select { font: inherit; font-size: 0.92rem; padding: 6px 8px; border: 1px solid #d8d2cb; border-radius: 8px; background: #fff; min-height: 36px; }
+      .state { margin: 10px 0 0; font-size: 0.9rem; color: #6b6562; }
+      .state a { color: #176b60; }
+
       .group-title { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b6562; margin: 28px 0 4px; }
-      .group[hidden] { display: none; }
+      .group-title span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+      section[hidden] { display: none; }
       ol.timeline { list-style: none; margin: 0; padding: 0; }
       .entry { padding: 20px 0; border-top: 1px solid #e6e1db; }
       .entry .when { margin: 0 0 4px; font-size: 0.85rem; color: #6b6562; font-variant-numeric: tabular-nums; }
@@ -168,8 +174,8 @@ const html = `<!doctype html>
       footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e6e1db; font-size: 0.85rem; color: #6b6562; }
       footer a { color: #176b60; }
       @media (max-width: 560px) {
-        .filters { flex-direction: column; align-items: stretch; }
-        .filters .clear { margin-left: 0; }
+        .checks { gap: 4px 12px; }
+        .extras { gap: 8px 14px; }
       }
     </style>
   </head>
@@ -182,39 +188,44 @@ const html = `<!doctype html>
       </header>
 
       <form class="filters" id="filters">
-        <label>Provider
-          <select name="provider" id="provider">
-            <option value="">All providers</option>
-            ${options(providers.map((p) => ({ value: entries.find((e) => e.provider_name === p).provider, text: p })), "")}
-          </select>
-        </label>
-        <label>Category
-          <select name="category" id="category">
-            <option value="">All categories</option>
-            ${options(categories, "")}
-          </select>
-        </label>
-        <label>Severity
-          <select name="severity" id="severity">
-            <option value="">All severities</option>
-            ${options(severities, "")}
-          </select>
-        </label>
-        <label class="check"><input type="checkbox" id="silent" name="silent" value="1" /> Silent changes only</label>
-        <a class="clear" href="./" id="clear">Clear</a>
+${checkGroup(
+  "provider-checks",
+  "Provider",
+  providers,
+)}
+${checkGroup(
+  "category-checks",
+  "Category",
+  categories.map((c) => ({ value: c.value, text: c.label })),
+)}
+${checkGroup(
+  "severity-checks",
+  "Severity",
+  severities.map((s) => ({ value: s, text: s })),
+)}
+        <div class="extras">
+          <label><input type="checkbox" id="silent" /> Silent changes only</label>
+          <label>Sort
+            <select id="sort">
+              <option value="date">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+              <option value="severity">Most severe first</option>
+            </select>
+          </label>
+          <a href="./" id="clear">Clear</a>
+        </div>
+        <p class="state" id="state" aria-live="polite"></p>
       </form>
 
-      <p class="count" id="count" aria-live="polite">${entries.length} of ${entries.length} entries shown.</p>
-
-      <section class="group" id="upcoming">
-        <h2 class="group-title">Announced, not yet in effect</h2>
+      <section class="group-section" id="upcoming">
+        <h2 class="group-title">Announced, not yet in effect <span>soonest first</span></h2>
         <ol class="timeline">
 ${upcoming.map(entryHtml).join("\n")}
         </ol>
       </section>
 
-      <section class="group" id="in-force">
-        <h2 class="group-title">In force</h2>
+      <section class="group-section" id="in-force">
+        <h2 class="group-title">In force <span id="sort-note">newest first</span></h2>
         <ol class="timeline">
 ${inForce.map(entryHtml).join("\n")}
         </ol>
@@ -228,52 +239,75 @@ ${inForce.map(entryHtml).join("\n")}
     </main>
     <script>
       (() => {
-        const form = document.getElementById("filters");
-        const provider = document.getElementById("provider");
-        const category = document.getElementById("category");
-        const severity = document.getElementById("severity");
+        const params = () => new URLSearchParams(location.search);
+        const groups = {
+          provider: document.getElementById("provider-checks"),
+          category: document.getElementById("category-checks"),
+          severity: document.getElementById("severity-checks"),
+        };
         const silent = document.getElementById("silent");
-        const count = document.getElementById("count");
+        const sort = document.getElementById("sort");
+        const state = document.getElementById("state");
         const empty = document.getElementById("empty");
+        const sortNote = document.getElementById("sort-note");
         const items = [...document.querySelectorAll(".entry")];
         const total = items.length;
+        const sections = {
+          upcoming: document.getElementById("upcoming"),
+          inForce: document.getElementById("in-force"),
+        };
+        const categoryWords = {
+          "rate-limit": "rate limits",
+          "pricing-tier": "pricing",
+          "model-feature": "models",
+          "policy-tos": "policy",
+        };
+        const sortWords = {
+          date: "newest first",
+          "date-asc": "oldest first",
+          severity: "most severe first",
+        };
+        const severityRank = { major: 0, minor: 1, patch: 2 };
 
-        const read = () => {
-          const params = new URLSearchParams(location.search);
-          provider.value = params.get("provider") || "";
-          category.value = params.get("category") || "";
-          severity.value = params.get("severity") || "";
-          silent.checked = params.get("silent") === "1";
+        const boxes = (group) => [...groups[group].querySelectorAll("input")];
+        const ticked = (group) => boxes(group).filter((box) => box.checked).map((box) => box.value);
+        const names = (group) =>
+          boxes(group)
+            .filter((box) => box.checked)
+            .map((box) => (group === "category" ? categoryWords[box.value] : box.parentElement.textContent.trim()));
+
+        const listWords = (words) => {
+          if (words.length <= 1) return words.join("");
+          return words.slice(0, -1).join(", ") + " and " + words[words.length - 1];
         };
 
-        const apply = () => {
-          const p = provider.value;
-          const c = category.value;
-          const s = severity.value;
-          const silentOnly = silent.checked;
-          let shown = 0;
-          for (const item of items) {
-            const ok =
-              (!p || item.dataset.provider === p) &&
-              (!c || item.dataset.category === c) &&
-              (!s || item.dataset.severity === s) &&
-              (!silentOnly || item.dataset.silent === "yes");
-            item.hidden = !ok;
-            if (ok) shown += 1;
-          }
-          count.textContent = shown + " of " + total + " entries shown.";
-          empty.classList.toggle("shown", shown === 0);
-          for (const group of document.querySelectorAll(".group")) {
-            const visible = [...group.querySelectorAll(".entry")].some((item) => !item.hidden);
-            group.hidden = !visible;
-          }
+        const sortSection = (section) => {
+          if (!section) return;
+          const list = section.querySelector("ol");
+          const rows = [...list.children];
+          const byDate = (a, b) => b.dataset.date.localeCompare(a.dataset.date);
+          const order = sort.value;
+          rows.sort((a, b) => {
+            if (order === "severity") {
+              const bySeverity = severityRank[a.dataset.severity] - severityRank[b.dataset.severity];
+              if (bySeverity !== 0) return bySeverity;
+              return byDate(a, b);
+            }
+            if (order === "date-asc") return a.dataset.date.localeCompare(b.dataset.date);
+            return byDate(a, b);
+          });
+          for (const row of rows) list.append(row);
+        };
 
-          const params = new URLSearchParams();
-          if (p) params.set("provider", p);
-          if (c) params.set("category", c);
-          if (s) params.set("severity", s);
-          if (silentOnly) params.set("silent", "1");
-          const query = params.toString();
+        const writeUrl = () => {
+          const next = new URLSearchParams();
+          for (const group of ["provider", "category", "severity"]) {
+            const values = ticked(group);
+            if (values.length && values.length < boxes(group).length) next.set(group, values.join(","));
+          }
+          if (silent.checked) next.set("silent", "1");
+          if (sort.value !== "date") next.set("sort", sort.value);
+          const query = next.toString();
           try {
             history.replaceState(null, "", query ? "?" + query : location.pathname);
           } catch (err) {
@@ -281,8 +315,57 @@ ${inForce.map(entryHtml).join("\n")}
           }
         };
 
-        form.addEventListener("change", apply);
-        form.addEventListener("submit", (event) => event.preventDefault());
+        const apply = () => {
+          const want = {
+            provider: ticked("provider"),
+            category: ticked("category"),
+            severity: ticked("severity"),
+          };
+          let shown = 0;
+          for (const item of items) {
+            const ok =
+              (!want.provider.length || want.provider.includes(item.dataset.provider)) &&
+              (!want.category.length || want.category.includes(item.dataset.category)) &&
+              (!want.severity.length || want.severity.includes(item.dataset.severity)) &&
+              (!silent.checked || item.dataset.silent === "yes");
+            item.hidden = !ok;
+            if (ok) shown += 1;
+          }
+          for (const section of Object.values(sections)) {
+            section.hidden = ![...section.querySelectorAll(".entry")].some((item) => !item.hidden);
+          }
+          empty.classList.toggle("shown", shown === 0);
+
+          const parts = [];
+          const providers = names("provider");
+          const cats = names("category");
+          const sevs = names("severity");
+          if (providers.length) parts.push("from " + listWords(providers));
+          if (cats.length) parts.push("showing " + listWords(cats));
+          if (sevs.length) parts.push("at " + listWords(sevs));
+          if (silent.checked) parts.push("silent only");
+          const count = shown === total ? total + " entries" : shown + " of " + total + " entries";
+          state.textContent = count + ", " + sortWords[sort.value] + (parts.length ? ", " + parts.join(", ") : "") + ".";
+          sortNote.textContent = sortWords[sort.value];
+
+          // The announced list keeps its own order: soonest deadline first.
+          sortSection(sections.inForce);
+          writeUrl();
+        };
+
+        const read = () => {
+          const params = new URLSearchParams(location.search);
+          for (const group of ["provider", "category", "severity"]) {
+            const values = (params.get(group) || "").split(",").filter(Boolean);
+            for (const box of boxes(group)) box.checked = values.includes(box.value);
+          }
+          silent.checked = params.get("silent") === "1";
+          const wanted = params.get("sort");
+          sort.value = sortWords[wanted] ? wanted : "date";
+        };
+
+        document.getElementById("filters").addEventListener("change", apply);
+        document.getElementById("filters").addEventListener("submit", (event) => event.preventDefault());
         read();
         apply();
       })();
