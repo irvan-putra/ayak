@@ -24,6 +24,13 @@ providers: rate limits, pricing and credits, model deprecations, and policy rese
 - **No deletions.** A reversal is logged as a new event that references the
   previous one.
 
+## Data
+
+- `data/events.json` - the log, one entry per change, oldest first.
+- `data/events.schema.json` - the fields and the values they take.
+- `PLAN.md` - how entries get filled, checked, corrected and reversed.
+- `node tools/validate.mjs` - the check every entry has to pass.
+
 ## Contributing
 
 Open an issue with one of the templates:

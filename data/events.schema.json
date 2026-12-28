@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/irvan-putra/ayak/data/events.schema.json",
+  "title": "ayak event log",
+  "description": "One file of dated breaking changes across AI providers. Every entry links at least one accepted source. Entries are never deleted; a reversal or correction is a new entry that points at the one it changes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "updated",
+    "entries"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "updated": {
+      "$ref": "#/$defs/date",
+      "description": "Date this file last changed."
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "date",
+        "announced",
+        "status",
+        "provider",
+        "provider_name",
+        "category",
+        "title",
+        "summary",
+        "severity",
+        "silent",
+        "sources",
+        "reverses",
+        "corrects",
+        "reversed_by",
+        "corrected_by",
+        "tags"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Stable identifier: the effective date followed by a slug. Never reused, never renamed. It is the permalink anchor."
+        },
+        "date": {
+          "$ref": "#/$defs/date",
+          "description": "The day the change took effect, or is announced to take effect for status announced."
+        },
+        "announced": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The day the provider gave notice, when that differs from the effective date."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "effective",
+            "announced",
+            "reversed"
+          ],
+          "description": "effective: in force. announced: dated in the future. reversed: a later entry reversed it."
+        },
+        "provider": {
+          "$ref": "#/$defs/slug",
+          "description": "Provider slug, lowercase, one spelling per company."
+        },
+        "provider_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "rate-limit",
+            "pricing-tier",
+            "model-feature",
+            "policy-tos"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 40,
+          "maxLength": 900
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "description": "high: a working integration stops working or its cost rises, and fixing it changes code or spend. medium: an allowance shrinks or the model changes under a working integration. low: narrow scope or a long runway."
+        },
+        "silent": {
+          "type": "boolean",
+          "description": "True when the provider published no notice: the change is known from a docs diff, a journalist report or community confirmations."
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "reverses": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/slug"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "corrects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/slug"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reversed_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/slug"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "corrected_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/slug"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tag"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "kind",
+        "publisher",
+        "title",
+        "retrieved"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "official-blog",
+            "official-changelog",
+            "official-docs",
+            "official-post",
+            "journalist",
+            "community"
+          ],
+          "description": "Accepted kinds. community is only allowed for a silent change, and only next to a second confirmation."
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retrieved": {
+          "$ref": "#/$defs/date",
+          "description": "The day the source was last opened and the claim checked."
+        }
+      }
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "description": "A tag is a lowercase id; a dot is allowed because tags carry model ids."
+    }
+  }
+}
