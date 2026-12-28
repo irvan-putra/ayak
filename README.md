@@ -1,8 +1,12 @@
 # ayak
 
-A zero-backend, GitHub Pages-hosted timeline tracking changes across AI providers
-in both directions: limits cut and limits raised, prices raised and prices cut,
+A zero-backend, GitHub Pages-hosted timeline of changes across AI providers, in
+both directions: limits cut and limits raised, prices raised and prices cut,
 models retired and models restored, credits pulled and credits granted.
+
+The log used to carry only the breaking direction. It carries both now, and every
+entry says which way it goes, because a quota doubled or a price halved moves what
+people plan around just as much as a shutdown does.
 
 Live: https://vanipy.com/ayak/ · [RSS](https://vanipy.com/ayak/rss.xml) · [JSON feed](https://vanipy.com/ayak/feed.json)
 

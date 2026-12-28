@@ -159,6 +159,10 @@ const html = `<!doctype html>
         background: #fff; border: 1px solid #ddd6cf; border-radius: 999px;
       }
       .chip input:checked + span { background: #176b60; border-color: #176b60; color: #fff; }
+      /* Two options share the direction row evenly, so it reads as one switch and
+         leaves no slack beside them. */
+      #direction-checks .chip { flex: 1 1 0; min-width: 0; }
+      #direction-checks .chip span { flex: 1 1 auto; justify-content: center; }
       .chip input:focus-visible + span { outline: 2px solid #176b60; outline-offset: 2px; }
       .sort { flex: 1 1 0; min-width: 0; max-width: 210px; margin-left: 6px; font: inherit; font-size: 0.7rem; padding: 3px 4px; border: 1px solid #d8d2cb; border-radius: 7px; background: #fff; min-height: 28px; color: #3a3532; }
       .foot { display: flex; align-items: center; gap: 8px; min-height: 40px; }
