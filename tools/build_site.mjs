@@ -47,9 +47,9 @@ const esc = (s) =>
 
 const categories = [
   { value: "rate-limit", label: "rate limits" },
-  { value: "pricing-tier", label: "pricing and credits" },
-  { value: "model-feature", label: "models and features" },
-  { value: "policy-tos", label: "policy and data" },
+  { value: "pricing-tier", label: "pricing" },
+  { value: "model-feature", label: "models" },
+  { value: "policy-tos", label: "policy" },
 ];
 const severities = ["major", "minor", "patch"];
 const providerMap = new Map();
@@ -92,10 +92,16 @@ const entryHtml = (entry) => {
       </li>`;
 };
 
+// Short labels first, so each group fills its grid as a tidy block instead of a
+// ragged one. Sorted once, at build time: re-sorting when a box is ticked would
+// move the next box out from under the finger.
+const byLength = (items) =>
+  [...items].sort((a, b) => a.text.length - b.text.length || a.text.localeCompare(b.text));
+
 const checkGroup = (id, legend, items) => `        <fieldset class="group">
           <legend>${esc(legend)}</legend>
           <div class="checks" id="${id}">
-${items
+${byLength(items)
   .map(
     (item) => `            <label><input type="checkbox" value="${esc(item.value)}" /> ${esc(item.text)}</label>`,
   )
@@ -127,17 +133,22 @@ const html = `<!doctype html>
       .lede { font-size: 1.05rem; color: #4a4543; max-width: 60ch; }
       .meta { color: #6b6562; font-size: 0.9rem; }
 
-      .filters { margin: 24px 0 10px; padding: 12px 14px; background: #fffdfa; border: 1px solid #e6e1db; border-radius: 12px; }
+      .filters { margin: 12px 0 6px; padding: 6px 8px 8px; background: #fffdfa; border: 1px solid #e6e1db; border-radius: 10px; }
       .group { margin: 0; padding: 0; border: 0; }
-      .group + .group { margin-top: 10px; }
-      .group legend { padding: 0; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b6562; }
-      .checks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; }
-      .checks label { display: flex; align-items: center; gap: 6px; font-size: 0.92rem; min-height: 32px; }
-      .checks input, .extras input { width: 17px; height: 17px; margin: 0; }
-      .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #eee8e1; }
-      .extras label { display: flex; align-items: center; gap: 7px; font-size: 0.92rem; min-height: 36px; }
-      .extras select { font: inherit; font-size: 0.92rem; padding: 6px 8px; border: 1px solid #d8d2cb; border-radius: 8px; background: #fff; min-height: 36px; }
-      .state { margin: 10px 0 0; font-size: 0.9rem; color: #6b6562; }
+      .group + .group { margin-top: 0; }
+      .group legend { padding: 0; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.07em; color: #6b6562; }
+      /* Equal tracks, so the three groups line up on the same edges and the last
+         cell of an odd group sits in the first column instead of hanging. The row
+         stays 40px tall however small the text gets: that is the tappable part. */
+      .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; }
+      @media (min-width: 360px) { .checks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      @media (min-width: 700px) { .checks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      .checks label { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; line-height: 1.2; min-height: 40px; }
+      .checks input, .extras input { width: 14px; height: 14px; margin: 0; flex: none; }
+      .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 4px; padding-top: 2px; border-top: 1px solid #eee8e1; }
+      .extras label { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; min-height: 40px; }
+      .extras select { font: inherit; font-size: 0.8rem; padding: 4px 6px; border: 1px solid #d8d2cb; border-radius: 7px; background: #fff; min-height: 32px; }
+      .state { margin: 4px 0 0; font-size: 0.8rem; color: #6b6562; }
       .state a { color: #176b60; }
 
       .group-title { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b6562; margin: 28px 0 4px; }
@@ -174,8 +185,7 @@ const html = `<!doctype html>
       footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e6e1db; font-size: 0.85rem; color: #6b6562; }
       footer a { color: #176b60; }
       @media (max-width: 560px) {
-        .checks { gap: 4px 12px; }
-        .extras { gap: 8px 14px; }
+        .extras { gap: 0 10px; }
       }
     </style>
   </head>
@@ -204,7 +214,7 @@ ${checkGroup(
   severities.map((s) => ({ value: s, text: s })),
 )}
         <div class="extras">
-          <label><input type="checkbox" id="silent" /> Silent changes only</label>
+          <label><input type="checkbox" id="silent" /> Silent only</label>
           <label>Sort
             <select id="sort">
               <option value="date">Newest first</option>
