@@ -518,6 +518,39 @@ const kindCounts = Object.keys(kindWords)
 const sourceTotal = kindCounts.reduce((n, row) => n + row.count, 0);
 const kindMax = Math.max(...kindCounts.map((row) => row.count));
 
+// Entries per month, split by direction: the pulse of the log. A quiet month is
+// only readable as "nothing changed" beside the sweep history, which this page
+// says next to the chart rather than pretending to know.
+const months = (() => {
+  const seen = entries.map((entry) => entry.date.slice(0, 7)).sort();
+  const first = seen[0];
+  const last = seen[seen.length - 1];
+  const out = [];
+  let [year, month] = first.split("-").map(Number);
+  for (;;) {
+    const key = `${year}-${String(month).padStart(2, "0")}`;
+    out.push(key);
+    if (key === last) break;
+    month += 1;
+    if (month > 12) {
+      month = 1;
+      year += 1;
+    }
+  }
+  return out;
+})();
+const monthRows = months.map((month) => {
+  const inMonth = entries.filter((entry) => entry.date.slice(0, 7) === month);
+  return {
+    month,
+    down: inMonth.filter((entry) => entry.direction === "down").length,
+    up: inMonth.filter((entry) => entry.direction === "up").length,
+    total: inMonth.length,
+  };
+});
+const monthMax = Math.max(1, ...monthRows.map((row) => row.total));
+const monthLabel = (month) => `${MONTHS[Number(month.slice(5, 7)) - 1]} ${month.slice(2, 4)}`;
+
 const patternsHtml = `<!doctype html>
 <html lang="en">
   <head>
@@ -568,6 +601,23 @@ ${kindCounts
   .join("\n")}
         <figcaption>
           ${Math.round((kindCounts.reduce((n, r) => n + (r.kind.startsWith("official") ? r.count : 0), 0) / sourceTotal) * 100)}% of sources are the provider's own pages, ${Math.round((kindCounts.filter((r) => !r.kind.startsWith("official")).reduce((n, r) => n + r.count, 0) / sourceTotal) * 100)}% are outside them. A change found outside the provider's own pages is the closest thing the log has to a silent one.
+        </figcaption>
+      </figure>
+      <h1 style="margin-top:34px">Entries per month</h1>
+      <p class="lede">
+        ${entries.length} entries between ${monthLabel(monthRows[0].month)} and ${monthLabel(monthRows[monthRows.length - 1].month)}, split into downward and upward. A quiet month means nothing changed only if a sweep happened in it: the log says when the 28 pages were last read at the top of the timeline, and one quiet month without a sweep reads as nobody looked.
+      </p>
+      <figure>
+${monthRows
+  .map(
+    (row) => `        <div class="bar">
+          <div class="row"><span class="label">${esc(monthLabel(row.month))}</span><span class="num">${row.total}${row.total ? ` (${row.down}&darr; ${row.up}&uarr;)` : ""}</span></div>
+          <div class="track"><div class="fill" style="width:${Math.round((row.total / monthMax) * 100)}%"></div></div>
+        </div>`,
+  )
+  .join("\n")}
+        <figcaption>
+          The tallest month is ${monthMax} entries. Upward entries are counted in the same bar; the log has ${entries.filter((e) => e.direction === "up").length} upward against ${entries.filter((e) => e.direction === "down").length} downward overall.
         </figcaption>
       </figure>
       <p>
