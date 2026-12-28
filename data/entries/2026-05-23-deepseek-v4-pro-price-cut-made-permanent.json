@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "up",
   "title": "DeepSeek makes the V4 Pro price cut permanent",
-  "summary": "DeepSeek turned the 75% discount on DeepSeek-V4-Pro, which was due to end on 31 May 2026, into its standard price: $0.003625 to $0.87 per million tokens, down from $0.0145 to $3.48. Anyone paying the promotional rate keeps that rate rather than snapping back to the old list price.",
+  "summary": "The 75% discount on DeepSeek-V4-Pro, due to end on 31 May 2026, became the standard price: $0.003625 to $0.87 per million tokens, down from $0.0145 to $3.48. Anyone paying the promotional rate keeps that rate rather than snapping back to the old list price.",
   "severity": "major",
   "silent": false,
   "sources": [

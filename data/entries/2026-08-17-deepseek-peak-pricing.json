@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "down",
   "title": "DeepSeek moves to peak and off-peak pricing with V4 Pro, up to 12x on cache-hit input",
-  "summary": "DeepSeek's V4 Pro pricing took effect at midnight on 17 August 2026 and introduced peak and off-peak rates. In peak hours (09:00-12:00 and 14:00-18:00) input went from 3 to 9 yuan per 1M tokens (3x), output from 6 to 27 yuan (4.5x), and cache-hit input from 0.025 to 0.3 yuan (12x); off-peak hours cost half the peak rate. The published price list now bills peak and off-peak separately.",
+  "summary": "V4 Pro pricing now bills peak and off-peak hours separately. In peak hours (09:00-12:00 and 14:00-18:00) input went from 3 to 9 yuan per 1M tokens (3x), output from 6 to 27 yuan (4.5x), and cache-hit input from 0.025 to 0.3 yuan (12x); off-peak hours cost half the peak rate.",
   "severity": "minor",
   "silent": false,
   "sources": [

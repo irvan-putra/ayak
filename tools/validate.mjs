@@ -2,6 +2,7 @@
 // data/entry.schema.json. No dependencies: run `node tools/validate.mjs`.
 
 import { readdirSync, readFileSync } from "node:fs";
+import { sourceLabel } from "./source_label.mjs";
 
 const DIR = new URL("../data/entries/", import.meta.url);
 
@@ -99,6 +100,22 @@ for (const file of files) {
     fail(where, "summary must be 40-900 characters");
   }
 
+  // The card's header carries the dates, the publisher, the direction and the
+  // tags, so the body starts at the substance instead of repeating them.
+  if (typeof entry.summary === "string") {
+    const lead = entry.summary.slice(0, 60);
+    const dateLabel = /\b\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}\b/;
+    const isoDate = /\b\d{4}-\d{2}-\d{2}\b/;
+    if (dateLabel.test(lead) || isoDate.test(lead)) {
+      fail(where, "summary opens with a date the header already shows");
+    }
+    if (typeof entry.provider_name === "string" && entry.provider_name) {
+      if (entry.summary.slice(0, entry.provider_name.length).toLowerCase() === entry.provider_name.toLowerCase()) {
+        fail(where, "summary opens with the publisher, which the header already shows");
+      }
+    }
+  }
+
   if (!Array.isArray(entry.sources) || entry.sources.length === 0) fail(where, "at least one source is required");
   const kinds = [];
   (Array.isArray(entry.sources) ? entry.sources : []).forEach((source, sIndex) => {
@@ -117,6 +134,22 @@ for (const file of files) {
       if (!["url", "kind", "publisher", "title", "retrieved"].includes(key)) fail(sw, `unknown field "${key}"`);
     }
   });
+
+  // A source link reads as its page's own title. Two links that read the same,
+  // or one that reads as the publisher alone, cannot be told apart on the card.
+  if (Array.isArray(entry.sources) && entry.sources.length > 0) {
+    const labels = entry.sources.filter((s) => s && typeof s === "object").map(sourceLabel);
+    const seen = new Set();
+    for (const text of labels) {
+      if (seen.has(text)) fail(where, `two source links would read the same: "${text}"`);
+      seen.add(text);
+    }
+    for (const source of entry.sources) {
+      if (source && typeof source === "object" && sourceLabel(source) === String(source.publisher ?? "").trim()) {
+        fail(where, "a source link would read as its publisher alone");
+      }
+    }
+  }
 
   // A silent change cannot rest on an official notice; one docs diff, report or
   // developer's own account is enough.

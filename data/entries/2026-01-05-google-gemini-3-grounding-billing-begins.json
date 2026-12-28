@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "down",
   "title": "Billing for Gemini 3 grounding with Google Search begins",
-  "summary": "Google said on 5 December 2025 that billing for Grounding with Google Search on Gemini 3 models would begin on 5 January 2026. The current price list gives 5,000 free search requests a month shared across Gemini 3 and newer models, then $14 per 1,000 requests, with a daily cap of 1,500 requests.",
+  "summary": "Grounding with Google Search on Gemini 3 models is billed from now on. The current price list gives 5,000 free search requests a month shared across Gemini 3 and newer models, then $14 per 1,000 requests, with a daily cap of 1,500 requests.",
   "severity": "minor",
   "silent": false,
   "sources": [

@@ -8,7 +8,7 @@
   "category": "pricing-tier",
   "direction": "up",
   "title": "GPT-5.6 Luna drops 80% and Terra 20% as OpenAI passes on efficiency gains",
-  "summary": "OpenAI cut API prices for two GPT-5.6 models: Luna, its fastest and cheapest, by 80%, and Terra, the balanced one, by 20%. The same lower prices apply to how usage counts against paid subscriptions in Codex and ChatGPT Work. OpenAI also added a Fast mode for GPT-5.6 Sol at twice the standard price for up to 2.5x the speed, so the cut is not unconditional across the family.",
+  "summary": "API prices fell for two GPT-5.6 models: Luna, the fastest and cheapest, by 80%, and Terra, the balanced one, by 20%. The same lower prices apply to how usage counts against paid subscriptions in Codex and ChatGPT Work. A Fast mode for GPT-5.6 Sol was added at twice the standard price for up to 2.5x the speed, so the cut is not unconditional across the family.",
   "severity": "major",
   "silent": false,
   "sources": [

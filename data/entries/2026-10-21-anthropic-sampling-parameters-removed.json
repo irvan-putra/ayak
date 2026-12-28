@@ -8,7 +8,7 @@
   "category": "model-feature",
   "direction": "down",
   "title": "Claude API version 2026-10-21 removes temperature, top_p and top_k",
-  "summary": "In API version 2026-10-21 the temperature, top_p and top_k parameters are removed, and requests that set them return a 400 error. Earlier API versions still accept them when set to a non-default value on Claude 4.7 and later models and on Claude Mythos Preview. Anthropic's guidance is to omit them and steer behaviour with prompting.",
+  "summary": "The temperature, top_p and top_k parameters are removed, and requests that set them return a 400 error. Earlier API versions still accept them when set to a non-default value on Claude 4.7 and later models and on Claude Mythos Preview. The guidance is to omit them and steer behaviour with prompting.",
   "severity": "major",
   "silent": false,
   "sources": [

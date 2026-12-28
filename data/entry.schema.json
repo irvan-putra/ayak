@@ -95,7 +95,8 @@
     "summary": {
       "type": "string",
       "minLength": 40,
-      "maxLength": 900
+      "maxLength": 900,
+      "description": "The body. It starts at the substance: never the announced date, the effective date or the publisher, because the card's header already carries those, along with the direction and the tags."
     },
     "severity": {
       "type": "string",
@@ -217,7 +218,8 @@
         },
         "title": {
           "type": "string",
-          "minLength": 1
+          "minLength": 1,
+          "description": "The page's own title, used as the link text. Two sources of one entry must never read the same, and a link never reads as the publisher alone; tools/validate.mjs enforces both."
         },
         "retrieved": {
           "type": "string",

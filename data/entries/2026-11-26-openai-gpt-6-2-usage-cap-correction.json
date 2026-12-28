@@ -8,7 +8,7 @@
   "category": "rate-limit",
   "direction": "down",
   "title": "OpenAI corrects a GPT-6.2 billing error and plan limits arrive sooner",
-  "summary": "OpenAI undercounted GPT-6.2 Astra and Sol usage from launch on 17 November 2026, and after the correction paying ChatGPT users reach their limits 40% faster on Astra and 25% faster on Sol than in launch week. Other models were not affected, nothing was charged retroactively, and Go, Plus, Pro and Business subscribers got a one-time banked reset.",
+  "summary": "GPT-6.2 Astra and Sol usage was undercounted from launch on 17 November 2026, and after the correction paying ChatGPT users reach their limits 40% faster on Astra and 25% faster on Sol than in launch week. Other models were not affected, nothing was charged retroactively, and Go, Plus, Pro and Business subscribers got a one-time banked reset.",
   "severity": "minor",
   "silent": false,
   "sources": [

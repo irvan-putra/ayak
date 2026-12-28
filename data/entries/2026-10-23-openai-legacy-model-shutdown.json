@@ -8,7 +8,7 @@
   "category": "model-feature",
   "direction": "down",
   "title": "OpenAI shuts down gpt-4, gpt-3.5-turbo, o1, o3-mini and o4-mini",
-  "summary": "OpenAI shut down the legacy chat models on 23 October 2026: gpt-4, gpt-4-0613, gpt-4-1106-preview, gpt-4-turbo, gpt-3.5-turbo, gpt-4o-2024-05-13, o1, o1-pro, o3-mini, o4-mini and gpt-image-1. The listed replacements are gpt-5.6-sol, gpt-5.6-terra and gpt-5.6-luna. Fine-tuned versions followed the same schedule as their base models.",
+  "summary": "The legacy chat models were shut down: gpt-4, gpt-4-0613, gpt-4-1106-preview, gpt-4-turbo, gpt-3.5-turbo, gpt-4o-2024-05-13, o1, o1-pro, o3-mini, o4-mini and gpt-image-1. The listed replacements are gpt-5.6-sol, gpt-5.6-terra and gpt-5.6-luna. Fine-tuned versions followed the same schedule as their base models.",
   "severity": "major",
   "silent": false,
   "sources": [

@@ -59,6 +59,21 @@ A future-dated entry keeps `announced` until its date arrives, then resolves to
 `done`, `cancelled` or `replaced`. A resolution is a dated change in the log, not
 a silent edit.
 
+## The card, and what the body does not say
+
+An entry renders as a card with a header and a body. The header carries the
+announced date, the effective date, the provider, the direction and the tags, so
+the body starts at the substance and never opens by repeating any of them: no
+"Google said on 5 December" and no "From 12 January 2027, ...". `tools/validate.mjs`
+fails an entry whose summary opens with its own date or with the publisher.
+
+A source link reads as the page's own title, not as the publisher, because two
+links to the same provider would otherwise read the same and a reader could not
+tell them apart. When the title already names the publisher the publisher is
+dropped; otherwise it follows the title in brackets. `tools/source_label.mjs`
+derives it, and the validator fails an entry where two sources would read the
+same or one would read as the publisher alone.
+
 ## Severity, in semver's shape
 
 Three levels, borrowed from semver because they answer the same question: what

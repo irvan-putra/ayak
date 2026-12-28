@@ -8,7 +8,7 @@
   "category": "model-feature",
   "direction": "down",
   "title": "gemini-4-argon shut down and routes to gemini-4-carbon at Carbon rates",
-  "summary": "gemini-4-argon was shut down on 15 December 2026. Existing projects' requests route to gemini-4-carbon at Gemini Carbon rates ($4.00 per 1M input and $20.00 per 1M output on Standard), and new projects cannot call Argon. Google warns that Carbon can spend more thinking tokens on complex tasks, which can raise output spend and latency per request.",
+  "summary": "gemini-4-argon is shut down. Existing projects' requests route to gemini-4-carbon at Gemini Carbon rates ($4.00 per 1M input and $20.00 per 1M output on Standard), and new projects cannot call Argon. The docs warn that Carbon can spend more thinking tokens on complex tasks, which can raise output spend and latency per request.",
   "severity": "major",
   "silent": false,
   "sources": [

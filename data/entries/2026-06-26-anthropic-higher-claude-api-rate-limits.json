@@ -8,7 +8,7 @@
   "category": "rate-limit",
   "direction": "up",
   "title": "Claude API rate limits raised, and Sonnet and Haiku match Opus",
-  "summary": "Anthropic raised the Claude API rate limits and gave Claude Sonnet and Claude Haiku the same limits as Claude Opus at every tier. The usage tiers were cut from five to three, now called Start, Build and Scale. Anthropic says most organizations move to a higher tier and nobody ends up with lower limits than before, and that no action is needed: the new limits apply on their own.",
+  "summary": "Claude API rate limits are higher, and Claude Sonnet and Claude Haiku get the same limits as Claude Opus at every tier. The usage tiers were cut from five to three, now called Start, Build and Scale. Most organizations move to a higher tier and nobody ends up with lower limits than before, and no action is needed: the new limits apply on their own.",
   "severity": "major",
   "silent": false,
   "sources": [
