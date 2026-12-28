@@ -48,7 +48,7 @@
           "type": "null"
         }
       ],
-      "description": "The day the change became known: the day the provider gave notice, when that differs from the effective date. The card shows it on its own line, as \"be known from 11 Dec 2026\"."
+      "description": "The day the change became known: the day the provider gave notice, when that differs from the effective date. The card shows it on its own line, as \"Known from 11 Dec 2026\"."
     },
     "status": {
       "type": "string",

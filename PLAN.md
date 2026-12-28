@@ -46,7 +46,7 @@ anchor a feed item and a page link point at.
 
 - `date` is the day the change took effect, or the day it is set to take effect.
 - `announced` is the day the change became known: the day the provider gave
-  notice, when that differs from the effect date. The card reads it as "be known
+  notice, when that differs from the effect date. The card reads it as "Known
   from 11 Dec 2026", on its own line, so a reader can see how much runway the
   notice gave.
 - `status` says where the entry stands:
@@ -207,9 +207,9 @@ the publish.
 - Filters for direction, provider, category, severity and silent live in the query
   string (`?direction=up&provider=openai&severity=major`), so a filtered view can
   be linked to. The sort order goes in the same place (`?sort=announced-desc`, which the page
-  labels "Be known").
+  labels "Known").
 - One list, no sections: a change announced for next year sits among the ones
-  already in force, and every entry says both dates the same way, "be known from X"
+  already in force, and every entry says both dates the same way, "Known from X"
   and "takes effect on Y".
 - A last-updated line sits at the top of the page, above the filters: "Last
   updated 28 Dec 2026 14:36 WIB". It is stamped by the build from its own clock

@@ -124,7 +124,7 @@ const entryHtml = (entry) => {
           data-category="${esc(entry.category)}"
           data-severity="${esc(entry.severity)}"
           data-silent="${entry.silent ? "yes" : "no"}">
-        <p class="when">be known from <time datetime="${esc(announced)}">${label(announced)}</time> &middot; takes effect on <time datetime="${esc(entry.date)}">${label(entry.date)}</time> ${status}${silent}</p>
+        <p class="when">Known from <time datetime="${esc(announced)}">${label(announced)}</time> &middot; takes effect on <time datetime="${esc(entry.date)}">${label(entry.date)}</time> ${status}${silent}</p>
         <h2><a href="#${esc(entry.id)}">${esc(entry.title)}</a></h2>
         <p class="tags"><span class="direction direction-${esc(entry.direction)}">${entry.direction === "up" ? "\u2191" : "\u2193"} ${esc(directionWord[entry.direction])}</span> <span class="provider">${esc(entry.provider_name)}</span> <span class="category">${esc(entry.category)}</span> <span class="severity severity-${esc(entry.severity)}">${esc(entry.severity)}</span></p>
         <p class="summary">${bodyHtml(entry)}</p>
@@ -261,8 +261,8 @@ ${checkGroup(
   `          <select id="sort" class="sort" aria-label="Sort order" title="Sort: effect date, the date it became known, or severity; the arrow is the direction">
             <option value="effect-desc">Effect \u2193</option>
             <option value="effect-asc">Effect \u2191</option>
-            <option value="announced-desc">Be known \u2193</option>
-            <option value="announced-asc">Be known \u2191</option>
+            <option value="announced-desc">Known \u2193</option>
+            <option value="announced-asc">Known \u2191</option>
             <option value="severity">Severity \u2193</option>
             <option value="severity-asc">Severity \u2191</option>
           </select>`,
