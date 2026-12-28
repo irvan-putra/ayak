@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "note": "The pages the weekly sweep reads. One pass, newest first. `last_read` is the day a person actually opened the page, not the day a script checked that it answers - tools/check_watchlist.mjs only proves the URL resolves. When a sweep is done, bump last_read for every page read.",
+  "last_reviewed": "2026-12-28",
+  "pages": [
+    {
+      "id": "openai-deprecations",
+      "provider": "openai",
+      "provider_name": "OpenAI",
+      "kind": "deprecations",
+      "url": "https://platform.openai.com/docs/deprecations",
+      "look_for": "The shutdown table: model or endpoint, the announced date, and the date it stops answering. A new row, a moved date, or a model disappearing from the table is the entry.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "openai-changelog",
+      "provider": "openai",
+      "provider_name": "OpenAI",
+      "kind": "changelog",
+      "url": "https://platform.openai.com/docs/changelog",
+      "look_for": "Dated API notes: new rate limits, renamed or retired models, anything that changes what a request costs or returns.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "openai-pricing",
+      "provider": "openai",
+      "provider_name": "OpenAI",
+      "kind": "pricing",
+      "url": "https://openai.com/api/pricing/",
+      "look_for": "Per-model input, cached-input and output prices, and the batch discount. Compare against the numbers already in the log before writing anything.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "openai-pricing-docs",
+      "provider": "openai",
+      "provider_name": "OpenAI",
+      "kind": "pricing",
+      "url": "https://platform.openai.com/docs/pricing",
+      "look_for": "The same table in the docs. Read this one when the marketing page still shows the old price; the docs usually move first.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "anthropic-deprecations",
+      "provider": "anthropic",
+      "provider_name": "Anthropic",
+      "kind": "deprecations",
+      "url": "https://docs.claude.com/en/docs/about-claude/model-deprecations",
+      "look_for": "The deprecated-models table: model name, deprecation date, retirement date, and the recommended replacement.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "anthropic-release-notes",
+      "provider": "anthropic",
+      "provider_name": "Anthropic",
+      "kind": "changelog",
+      "url": "https://docs.anthropic.com/en/release-notes/api",
+      "look_for": "Dated platform notes: new limits, model launches, headers or endpoints that stop working.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "anthropic-pricing",
+      "provider": "anthropic",
+      "provider_name": "Anthropic",
+      "kind": "pricing",
+      "url": "https://www.anthropic.com/pricing",
+      "look_for": "Per-model prices, prompt-cache read and write pricing, and the plan tiers for the consumer apps.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "google-gemini-deprecations",
+      "provider": "google",
+      "provider_name": "Google",
+      "kind": "deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "look_for": "Model shutdown dates in the Gemini API, including the ones announced a year out. A date moving forward is as much an entry as a model being retired.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "google-gemini-changelog",
+      "provider": "google",
+      "provider_name": "Google",
+      "kind": "changelog",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "look_for": "Dated release notes for the Gemini API: model launches, quota changes, deprecated parameters, renamed endpoints.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "google-gemini-pricing",
+      "provider": "google",
+      "provider_name": "Google",
+      "kind": "pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "look_for": "Per-model prices by context length, the free-tier limits, and any introductory price with an end date on it.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "google-vertex-deprecations",
+      "provider": "google",
+      "provider_name": "Google",
+      "kind": "deprecations",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/deprecations",
+      "look_for": "Vertex AI model and feature deprecations, with the automatic-upgrade target where a retired model reroutes requests.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "google-vertex-model-versions",
+      "provider": "google",
+      "provider_name": "Google",
+      "kind": "lifecycle",
+      "url": "https://cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions",
+      "look_for": "Which model versions Vertex still serves, the stable and preview aliases, and the version behind an alias when it moves.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "github-copilot-changelog",
+      "provider": "github",
+      "provider_name": "GitHub",
+      "kind": "changelog",
+      "url": "https://github.blog/changelog/label/copilot/",
+      "look_for": "Copilot plan, billing and limit announcements: request allowances, premium-request pricing, model access by plan.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "github-models-changelog",
+      "provider": "github",
+      "provider_name": "GitHub",
+      "kind": "changelog",
+      "url": "https://github.blog/changelog/label/models/",
+      "look_for": "GitHub Models launches and retirements. A retirement notice here is the announcement; the retirement itself gets its own post on the day.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "github-copilot-plans",
+      "provider": "github",
+      "provider_name": "GitHub",
+      "kind": "pricing",
+      "url": "https://docs.github.com/en/copilot/about-github-copilot/plans-for-github-copilot",
+      "look_for": "What each Copilot plan includes and what it costs: seats, request counts, which models a plan can reach.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "github-copilot-billing",
+      "provider": "github",
+      "provider_name": "GitHub",
+      "kind": "pricing",
+      "url": "https://docs.github.com/en/copilot/reference/copilot-billing/request-based-billing-legacy/what-changed-with-billing",
+      "look_for": "How Copilot billing is calculated and what changed when it moved. Useful as the explanation behind a pricing entry, not as the dated proof on its own.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "microsoft-foundry-retirements",
+      "provider": "microsoft",
+      "provider_name": "Microsoft",
+      "kind": "lifecycle",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/model-lifecycle-retirement",
+      "look_for": "The retirement schedule for Foundry and Azure OpenAI models: model, retirement date, and the replacement model requests move to.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "microsoft-foundry-lifecycle",
+      "provider": "microsoft",
+      "provider_name": "Microsoft",
+      "kind": "lifecycle",
+      "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/model-retirements",
+      "look_for": "The lifecycle and support policy itself: how long a model is supported, what notice Microsoft promises, and how auto-upgrade behaves.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "aws-bedrock-lifecycle",
+      "provider": "aws",
+      "provider_name": "AWS",
+      "kind": "lifecycle",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle.html",
+      "look_for": "Bedrock model lifecycle stages and the legacy and end-of-life dates for each model.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "mistral-release-notes",
+      "provider": "mistral",
+      "provider_name": "Mistral",
+      "kind": "changelog",
+      "url": "https://docs.mistral.ai/getting-started/changelog/",
+      "look_for": "Dated platform notes: model launches, deprecations, and changes to the API surface.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "mistral-usage-limits",
+      "provider": "mistral",
+      "provider_name": "Mistral",
+      "kind": "rate-limit",
+      "url": "https://docs.mistral.ai/deployment/laplateforme/tier/",
+      "look_for": "The rate limits and quotas attached to each tier, and the tier thresholds themselves.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "mistral-pricing",
+      "provider": "mistral",
+      "provider_name": "Mistral",
+      "kind": "pricing",
+      "url": "https://mistral.ai/pricing",
+      "look_for": "Per-model prices and the plan tiers, including the free tier's limits.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "deepseek-pricing",
+      "provider": "deepseek",
+      "provider_name": "DeepSeek",
+      "kind": "pricing",
+      "url": "https://api-docs.deepseek.com/quick_start/pricing",
+      "look_for": "Per-model prices, the off-peak discount windows, and the cache-hit price. The discount windows change without much notice.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "cerebras-change-log",
+      "provider": "cerebras",
+      "provider_name": "Cerebras",
+      "kind": "changelog",
+      "url": "https://inference-docs.cerebras.ai/support/change-log",
+      "look_for": "Dated changes to the inference API: model additions and retirements, limit changes, renamed parameters.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "cerebras-pricing",
+      "provider": "cerebras",
+      "provider_name": "Cerebras",
+      "kind": "pricing",
+      "url": "https://www.cerebras.ai/pricing",
+      "look_for": "Per-model token prices and the free-tier limits.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "huggingface-inference-pricing",
+      "provider": "huggingface",
+      "provider_name": "Hugging Face",
+      "kind": "pricing",
+      "url": "https://huggingface.co/docs/inference-providers/pricing",
+      "look_for": "Inference Providers pricing and the credit allowances on the free and paid plans.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "huggingface-hub-docs-commits",
+      "provider": "huggingface",
+      "provider_name": "Hugging Face",
+      "kind": "changelog",
+      "url": "https://github.com/huggingface/hub-docs/commits/main",
+      "look_for": "Commits to the docs repo. Hugging Face often changes a price or a limit in a docs commit before anywhere else, so the commit and its diff are the source.",
+      "last_read": "2026-12-28"
+    },
+    {
+      "id": "xai-models",
+      "provider": "xai",
+      "provider_name": "xAI",
+      "kind": "pricing",
+      "url": "https://docs.x.ai/docs/models",
+      "look_for": "Grok models, their context limits and their prices, on the same page.",
+      "last_read": "2026-12-28"
+    }
+  ]
+}

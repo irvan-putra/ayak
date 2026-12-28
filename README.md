@@ -30,8 +30,11 @@ Live: https://vanipy.com/ayak/ · [RSS](https://vanipy.com/ayak/rss.xml) · [JSO
 
 - `data/entries/` - the log, one small file per change, named by its id.
 - `data/entry.schema.json` - the fields and the values they take.
+- `data/watchlist.json` - the pages the weekly sweep reads, with their URLs and
+  the day each was last read.
 - `PLAN.md` - how entries get filled, checked, corrected and reversed.
 - `node tools/validate.mjs` - the check every entry has to pass.
+- `node tools/check_watchlist.mjs` - the check every watched page answers.
 - `site.config.json` - the address the site and the feeds are built from.
 
 ## Licence

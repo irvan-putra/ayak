@@ -1,0 +1,24 @@
+name: watchlist
+
+# Checks that every page the weekly sweep reads still answers.
+# Weekly, not on push: this hits eleven providers' sites and has nothing to do
+# with a data change, and a push should not depend on someone else's uptime.
+
+on:
+  schedule:
+    - cron: "0 1 * * 1" # Mondays 01:00 UTC, 08:00 in Jakarta
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Every watched page answers
+        run: node tools/check_watchlist.mjs

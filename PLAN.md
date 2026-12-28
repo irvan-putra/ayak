@@ -123,21 +123,24 @@ Any of these routes ends in the same directory:
 - the **weekly sweep**, run by whoever maintains the repo, which opens entries for
   what the providers published that week.
 
-The weekly sweep checks these pages, one pass, newest first:
+The weekly sweep works from a file, not from this page: `data/watchlist.json`
+holds one record per page with the URL, the provider, what kind of page it is
+(deprecations, changelog, pricing, lifecycle, rate limits), what to look for on
+it, and the day it was last read.
 
-| Provider | Pages |
-| --- | --- |
-| OpenAI | Deprecations, Updates (API changelog), pricing |
-| Anthropic | Model deprecations, Claude Platform release notes, pricing |
-| Google | Gemini API deprecations, Gemini API release notes, Gemini pricing, Vertex AI deprecations |
-| GitHub | Changelog (Copilot, Models), Copilot billing docs |
-| Microsoft | Foundry model retirement schedule |
-| AWS | Bedrock model lifecycle |
-| Mistral | Release notes, usage limits |
-| DeepSeek | Pricing |
-| Cerebras | Change log, deprecations |
-| Hugging Face | Inference Providers pricing, docs commits |
-| xAI | Models and pricing |
+```
+node tools/check_watchlist.mjs            # every URL answers, structure ok
+node tools/check_watchlist.mjs --offline  # structure only
+```
+
+The check also fails when a provider has entries in `data/entries/` but no page
+on the watchlist, so a new provider cannot slip into the log unwatched. It runs
+weekly in `.github/workflows/watchlist.yml` rather than on push: it requests
+eleven providers' sites, and a data change should not wait on someone else's
+uptime.
+
+The check only proves a URL resolves. `last_read` is the day a person opened the
+page, and it moves when a sweep is done, not when a script passes.
 
 The sweep is a checklist, not a crawler: the point is to read the dated entries
 and copy the numbers, not to detect a diff. Each entry takes a few minutes, and a
