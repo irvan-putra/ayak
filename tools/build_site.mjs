@@ -98,16 +98,18 @@ const entryHtml = (entry) => {
 const byLength = (items) =>
   [...items].sort((a, b) => a.text.length - b.text.length || a.text.localeCompare(b.text));
 
-const checkGroup = (id, legend, items) => `        <fieldset class="group">
-          <legend>${esc(legend)}</legend>
-          <div class="checks" id="${id}">
+// One row per group: the name at the start of the row, then the options as chips.
+// A chip is a real checkbox under a pill, so the row stays a 40px tap target while
+// the panel stays short.
+const checkGroup = (id, legend, items, tail = "") => `        <div class="row" id="${id}">
+          <span class="rowlabel">${esc(legend)}</span>
 ${byLength(items)
   .map(
-    (item) => `            <label><input type="checkbox" value="${esc(item.value)}" /> ${esc(item.text)}</label>`,
+    (item) =>
+      `          <label class="chip"><input type="checkbox" value="${esc(item.value)}" /><span>${esc(item.text)}</span></label>`,
   )
-  .join("\n")}
-          </div>
-        </fieldset>`;
+  .join("\n")}${tail ? "\n" + tail : ""}
+        </div>`;
 
 const html = `<!doctype html>
 <html lang="en">
@@ -127,28 +129,31 @@ const html = `<!doctype html>
         color: #23201f;
         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
-      main { max-width: 780px; margin: 0 auto; padding: 32px 20px 64px; }
-      header h1 { font-size: 2rem; margin: 0 0 8px; letter-spacing: -0.02em; }
-      header p { margin: 0 0 8px; }
-      .lede { font-size: 1.05rem; color: #4a4543; max-width: 60ch; }
-      .meta { color: #6b6562; font-size: 0.9rem; }
+      main { max-width: 780px; margin: 0 auto; padding: 8px 20px 64px; }
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+        overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+      }
 
-      .filters { margin: 12px 0 6px; padding: 6px 8px 8px; background: #fffdfa; border: 1px solid #e6e1db; border-radius: 10px; }
-      .group { margin: 0; padding: 0; border: 0; }
-      .group + .group { margin-top: 0; }
-      .group legend { padding: 0; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.07em; color: #6b6562; }
-      /* Equal tracks, so the three groups line up on the same edges and the last
-         cell of an odd group sits in the first column instead of hanging. The row
-         stays 40px tall however small the text gets: that is the tappable part. */
-      .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; }
-      @media (min-width: 360px) { .checks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-      @media (min-width: 700px) { .checks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-      .checks label { display: flex; align-items: center; gap: 4px; font-size: 0.78rem; line-height: 1.2; min-height: 40px; }
-      .checks input, .extras input { width: 14px; height: 14px; margin: 0; flex: none; }
-      .extras { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 4px; padding-top: 2px; border-top: 1px solid #eee8e1; }
-      .extras label { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; min-height: 40px; }
-      .extras select { font: inherit; font-size: 0.8rem; padding: 4px 6px; border: 1px solid #d8d2cb; border-radius: 7px; background: #fff; min-height: 32px; }
-      .state { margin: 4px 0 0; font-size: 0.8rem; color: #6b6562; }
+      .filters { margin: 10px 0 4px; padding: 2px 8px 4px; background: #fffdfa; border: 1px solid #e6e1db; border-radius: 10px; }
+      /* One row per group: the name at the row start, chips after it, wrapping
+         only when they have to. The 40px height is the tap target. */
+      .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; min-height: 40px; }
+      .rowlabel { flex: none; margin-right: 2px; font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.07em; color: #6b6562; }
+      .chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 2px; cursor: pointer; }
+      .chip input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+      .chip span {
+        display: inline-flex; align-items: center; padding: 5px 8px;
+        font-size: 0.72rem; line-height: 1.1; color: #3a3532; white-space: nowrap;
+        background: #fff; border: 1px solid #ddd6cf; border-radius: 999px;
+      }
+      .chip input:checked + span { background: #176b60; border-color: #176b60; color: #fff; }
+      .chip input:focus-visible + span { outline: 2px solid #176b60; outline-offset: 2px; }
+      .sort { margin-left: auto; font: inherit; font-size: 0.7rem; padding: 3px 4px; border: 1px solid #d8d2cb; border-radius: 7px; background: #fff; min-height: 28px; color: #3a3532; }
+      .foot { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+      .foot .state { flex: 1 1 auto; margin: 0; font-size: 0.7rem; line-height: 1.3; color: #6b6562; }
+      .foot .state a { color: #176b60; }
+      #clear { flex: none; font-size: 0.74rem; color: #176b60; }
       .state a { color: #176b60; }
 
       .group-title { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: #6b6562; margin: 28px 0 4px; }
@@ -185,17 +190,13 @@ const html = `<!doctype html>
       footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid #e6e1db; font-size: 0.85rem; color: #6b6562; }
       footer a { color: #176b60; }
       @media (max-width: 560px) {
-        .extras { gap: 0 10px; }
+        .chip span { padding: 5px 7px; }
       }
     </style>
   </head>
   <body>
     <main>
-      <header>
-        <h1>${esc(siteTitle)}</h1>
-        <p class="lede">${esc(description)}</p>
-        <p class="meta">${entries.length} entries, newest first. Every entry links at least one source.</p>
-      </header>
+      <h1 class="sr-only">${esc(siteTitle)} - ${esc(description)}</h1>
 
       <form class="filters" id="filters">
 ${checkGroup(
@@ -212,20 +213,18 @@ ${checkGroup(
   "severity-checks",
   "Severity",
   severities.map((s) => ({ value: s, text: s })),
+  `          <select id="sort" class="sort" aria-label="Sort order">
+            <option value="date">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="severity">Most severe</option>
+            <option value="severity-asc">Least severe</option>
+          </select>`,
 )}
-        <div class="extras">
-          <label><input type="checkbox" id="silent" /> Silent only</label>
-          <label>Sort
-            <select id="sort">
-              <option value="date">Newest first</option>
-              <option value="date-asc">Oldest first</option>
-              <option value="severity">Most severe first</option>
-              <option value="severity-asc">Least severe first</option>
-            </select>
-          </label>
+        <div class="foot">
+          <label class="chip"><input type="checkbox" id="silent" /><span>Silent only</span></label>
+          <p class="state" id="state" aria-live="polite"></p>
           <a href="./" id="clear">Clear</a>
         </div>
-        <p class="state" id="state" aria-live="polite"></p>
       </form>
 
       <section class="group-section" id="upcoming">
@@ -358,7 +357,10 @@ ${inForce.map(entryHtml).join("\n")}
           if (sevs.length) parts.push("at " + listWords(sevs));
           if (silent.checked) parts.push("silent only");
           const count = shown === total ? total + " entries" : shown + " of " + total + " entries";
-          state.textContent = count + ", " + sortWords[sort.value] + (parts.length ? ", " + parts.join(", ") : "") + ".";
+          // The header block is gone, so the line carries what it said too: the
+          // count, the order, the filters, and that every entry has a source.
+          state.textContent =
+            count + ", " + sortWords[sort.value] + (parts.length ? ", " + parts.join(", ") : "") + " \u00b7 every entry links a source.";
           sortNote.textContent = sortWords[sort.value];
 
           // The announced list keeps its own order: soonest deadline first.
