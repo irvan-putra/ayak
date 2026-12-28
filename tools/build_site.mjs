@@ -220,6 +220,7 @@ ${checkGroup(
               <option value="date">Newest first</option>
               <option value="date-asc">Oldest first</option>
               <option value="severity">Most severe first</option>
+              <option value="severity-asc">Least severe first</option>
             </select>
           </label>
           <a href="./" id="clear">Clear</a>
@@ -276,6 +277,7 @@ ${inForce.map(entryHtml).join("\n")}
           date: "newest first",
           "date-asc": "oldest first",
           severity: "most severe first",
+          "severity-asc": "least severe first",
         };
         const severityRank = { major: 0, minor: 1, patch: 2 };
 
@@ -298,8 +300,9 @@ ${inForce.map(entryHtml).join("\n")}
           const byDate = (a, b) => b.dataset.date.localeCompare(a.dataset.date);
           const order = sort.value;
           rows.sort((a, b) => {
-            if (order === "severity") {
-              const bySeverity = severityRank[a.dataset.severity] - severityRank[b.dataset.severity];
+            if (order === "severity" || order === "severity-asc") {
+              const step = order === "severity" ? 1 : -1;
+              const bySeverity = (severityRank[a.dataset.severity] - severityRank[b.dataset.severity]) * step;
               if (bySeverity !== 0) return bySeverity;
               return byDate(a, b);
             }
