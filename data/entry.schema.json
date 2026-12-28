@@ -50,6 +50,36 @@
       ],
       "description": "The day the change became known: the day the provider gave notice, when that differs from the effective date. The card shows it on its own line, as \"Known from 11 Dec 2026\"."
     },
+    "found_on": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "The day the change was found. Where the change had a notice this is the date it became known, a fact. Where it was silent it is the day the source was read, which is an upper bound on when the change was found, not the day it happened: it is named in `estimated` and every view prints it as \"found on or before\". Null when neither is known."
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The model ids the change touches, lowercase, as the provider writes them. Filled from the entry title only where the title names the model outright; left empty where the title names a family or a price tier, because reading an id out of a display name is a guess. Empty is the honest value for most entries."
+    },
+    "estimated": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "found_on",
+          "models"
+        ]
+      },
+      "description": "The fields on this entry whose value is an estimate rather than something read from a source. Every view that prints one of them prints the mark beside it: an estimate presented as fact is worse than an empty field."
+    },
     "status": {
       "type": "string",
       "enum": [

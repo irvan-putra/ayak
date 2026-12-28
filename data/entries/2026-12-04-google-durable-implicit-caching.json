@@ -36,5 +36,10 @@
     "gemini-4",
     "caching",
     "context-caching"
+  ],
+  "found_on": "2026-12-28",
+  "models": [],
+  "estimated": [
+    "found_on"
   ]
 }

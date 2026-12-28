@@ -20,7 +20,7 @@ const KINDS = [
   "community",
 ];
 const KEYS = [
-  "id", "date", "announced", "status", "provider", "provider_name", "category", "direction",
+  "id", "date", "announced", "status", "provider", "provider_name", "category", "direction", "found_on", "models", "estimated",
   "title", "summary", "severity", "silent", "sources",
   "reverses", "corrects", "reversed_by", "corrected_by", "replaced_by", "tags",
 ];
@@ -183,6 +183,26 @@ for (const file of files) {
     if (silentKinds.length === 0) {
       fail(where, "a silent entry needs a docs diff, a journalist report or a developer's own report");
     }
+  }
+
+  // found_on and models are carried on every entry, and anything derived rather
+  // than read is named in `estimated`, so a view can mark it.
+  const KNOWN_FIELDS = new Set([
+    "id", "date", "announced", "status", "provider", "provider_name", "category",
+    "direction", "title", "summary", "severity", "silent", "sources", "tags",
+    "reverses", "corrects", "replaced_by", "found_on", "models", "estimated",
+  ]);
+  if (!("found_on" in entry)) fail(where, "found_on is required: a date, or null");
+  else if (entry.found_on !== null && !isDate(entry.found_on)) fail(where, "found_on must be a date or null");
+  if (!Array.isArray(entry.models)) fail(where, "models must be an array, empty when the title names no model");
+  else if (entry.models.some((m) => typeof m !== "string" || m.length === 0)) fail(where, "models must hold non-empty ids");
+  if (!Array.isArray(entry.estimated)) fail(where, "estimated must be an array, empty when nothing is an estimate");
+  else {
+    for (const field of entry.estimated) {
+      if (!KNOWN_FIELDS.has(field)) fail(where, `estimated names a field that does not exist: ${field}`);
+      if (entry[field] === null || entry[field] === undefined) fail(where, `estimated names ${field} but the entry carries no value for it`);
+    }
+    if (entry.estimated.includes("found_on") && entry.found_on === null) fail(where, "found_on cannot be an estimate when it is null");
   }
 
   // An entry does not go stale in silence. Once its date has passed it has to say

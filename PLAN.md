@@ -194,6 +194,26 @@ The sweep is a checklist, not a crawler: the point is to read the dated entries
 and copy the numbers, not to detect a diff. Each entry takes a few minutes, and a
 quiet week produces nothing.
 
+## Two fields that can only be estimated
+
+`found_on` is the day a change was found, and `models` is the model ids it
+touches. Neither was carried by the first 32 entries, so both were backfilled,
+and anything derived rather than read is named in the entry's `estimated` array:
+
+- `found_on` where the change had a notice is the date it became known, a fact.
+  Where the change was silent it is the day the source was read, which is an
+  upper bound on when the change was found rather than the day it happened; it is
+  marked estimated and a view that prints it says "found on or before". Null when
+  neither is known.
+- `models` is filled from the title only where the title names the model
+  outright. Where a title names a family or a price tier it stays empty, because
+  reading an id out of a display name is a guess. Four of the 32 entries name a
+  model outright.
+
+Every view that prints an estimated value prints the mark beside it. The
+validator fails an entry whose `estimated` names a field the entry does not
+carry, or carries a value the list does not mark.
+
 ## Whether the log is still current
 
 A log that only grows when someone remembers is the thing this exists to avoid,

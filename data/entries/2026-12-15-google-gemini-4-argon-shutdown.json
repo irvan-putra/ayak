@@ -35,5 +35,11 @@
   "tags": [
     "gemini-4-argon",
     "gemini-4-carbon"
-  ]
+  ],
+  "found_on": "2026-12-01",
+  "models": [
+    "gemini-4-argon",
+    "gemini-4-carbon"
+  ],
+  "estimated": []
 }
