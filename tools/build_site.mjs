@@ -288,7 +288,7 @@ ${entries.map(entryHtml).join("\n")}
       <p class="empty" id="empty">No entry matches these filters.</p>
 
       <footer>
-        <p>Feeds: <a href="rss.xml">RSS</a> &middot; <a href="feed.json">JSON</a>. The log is <a href="https://github.com/irvan-putra/ayak/blob/main/LICENSE-DATA">CC BY-NC-SA 4.0</a>; the code is MIT. Entries are never deleted: a correction or a reversal is a new entry that points at the old one.</p>
+        <p>Feeds: <a href="rss.xml">RSS</a> &middot; <a href="feed.json">JSON</a> &middot; <a href="patterns/">Patterns</a>. The log is <a href="https://github.com/irvan-putra/ayak/blob/main/LICENSE-DATA">CC BY-NC-SA 4.0</a>; the code is MIT. Entries are never deleted: a correction or a reversal is a new entry that points at the old one.</p>
         <p>Built with AI assistance (Instinct). Not everything has been reviewed by Irvan.</p>
       </footer>
     </main>
@@ -496,9 +496,96 @@ const feed = {
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
+// The patterns page: what the log says beyond one entry at a time. It starts
+// with the one idea that needs nothing the entries do not carry - how each
+// change was found, since every source already carries its kind - and grows as
+// ayak#1-#6 land.
+const kindWords = {
+  "official-changelog": "the provider's own changelog",
+  "official-docs": "a docs page or a docs diff",
+  "official-blog": "the provider's blog",
+  "official-post": "a provider's own post",
+  journalist: "a journalist's report",
+  community: "a developer's own report",
+};
+const kindCounts = Object.keys(kindWords)
+  .map((kind) => ({
+    kind,
+    word: kindWords[kind],
+    count: entries.reduce((n, entry) => n + entry.sources.filter((s) => s.kind === kind).length, 0),
+  }))
+  .filter((row) => row.count > 0);
+const sourceTotal = kindCounts.reduce((n, row) => n + row.count, 0);
+const kindMax = Math.max(...kindCounts.map((row) => row.count));
+
+const patternsHtml = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>${esc(siteTitle)} - patterns in the log</title>
+    <meta name="description" content="What the ayak log says across entries: how each change was found." />
+    <style>
+      :root { color-scheme: light; }
+      body {
+        margin: 0;
+        background: #f7f5f1;
+        color: #23201f;
+        font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      }
+      main { max-width: 780px; margin: 0 auto; padding: 8px 20px 64px; }
+      h1 { font-size: 1.15rem; margin: 18px 0 6px; }
+      p { margin: 0 0 10px; }
+      .lede { color: #6b6562; font-size: 0.9rem; }
+      figure { margin: 18px 0 8px; }
+      figcaption { font-size: 0.78rem; color: #6b6562; margin-top: 8px; }
+      .bar { display: grid; grid-template-columns: 1fr; gap: 2px; margin: 0 0 12px; }
+      .bar .label { font-size: 0.78rem; color: #3a3532; }
+      .bar .track { background: #e9e4dd; border-radius: 6px; height: 20px; overflow: hidden; }
+      .bar .fill { background: #176b60; height: 100%; border-radius: 6px; }
+      .bar .num { font-size: 0.78rem; color: #6b6562; font-variant-numeric: tabular-nums; }
+      .row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 8px; }
+      footer { border-top: 1px solid #e6e1db; margin-top: 28px; padding-top: 12px; font-size: 0.78rem; color: #6b6562; }
+      a { color: #176b60; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>How each change was found</h1>
+      <p class="lede">
+        Every source in the log carries its kind, so this is read off the entries
+        rather than judged. ${sourceTotal} sources across ${entries.length} entries.
+      </p>
+      <figure>
+${kindCounts
+  .sort((a, b) => b.count - a.count)
+  .map(
+    (row) => `        <div class="bar">
+          <div class="row"><span class="label">${esc(row.word)}</span><span class="num">${row.count}</span></div>
+          <div class="track"><div class="fill" style="width:${Math.round((row.count / kindMax) * 100)}%"></div></div>
+        </div>`,
+  )
+  .join("\n")}
+        <figcaption>
+          ${Math.round((kindCounts.reduce((n, r) => n + (r.kind.startsWith("official") ? r.count : 0), 0) / sourceTotal) * 100)}% of sources are the provider's own pages, ${Math.round((kindCounts.filter((r) => !r.kind.startsWith("official")).reduce((n, r) => n + r.count, 0) / sourceTotal) * 100)}% are outside them. A change found outside the provider's own pages is the closest thing the log has to a silent one.
+        </figcaption>
+      </figure>
+      <p>
+        <a href="../">Back to the timeline</a>. More patterns land here as ayak#1-#6 complete.
+      </p>
+      <footer>
+        <p>The log is <a href="https://github.com/irvan-putra/ayak/blob/main/LICENSE-DATA">CC BY-NC-SA 4.0</a>; the code is MIT. Built with AI assistance (Instinct).</p>
+      </footer>
+    </main>
+  </body>
+</html>
+`;
+
 writeFileSync(new URL("index.html", OUT), html);
 writeFileSync(new URL("rss.xml", OUT), rss);
 writeFileSync(new URL("feed.json", OUT), `${JSON.stringify(feed, null, 2)}\n`);
+mkdirSync(new URL("patterns/", OUT), { recursive: true });
+writeFileSync(new URL("patterns/index.html", OUT), patternsHtml);
 
 console.log(`_site/: index.html with ${entries.length} entries, rss.xml, feed.json`);
 console.log(`base_url: ${baseUrl}`);
