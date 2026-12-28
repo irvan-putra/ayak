@@ -210,7 +210,7 @@ const html = `<!doctype html>
 
       ol.timeline { list-style: none; margin: 10px 0 0; padding: 0; }
       .entry { padding: 20px 0; border-top: 1px solid #e6e1db; }
-      .entry .when { margin: 0 0 4px; font-size: 0.85rem; color: #6b6562; font-variant-numeric: tabular-nums; }
+      .entry .when { margin: 0 0 4px; font-size: 0.64rem; color: #6b6562; font-variant-numeric: tabular-nums; }
       .entry h2 { font-size: 1.15rem; margin: 0 0 6px; line-height: 1.35; }
       .entry h2 a { color: #23201f; text-decoration: none; }
       .entry h2 a:hover { text-decoration: underline; }
