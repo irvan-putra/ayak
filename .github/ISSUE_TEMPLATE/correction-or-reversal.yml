@@ -1,0 +1,64 @@
+name: Correction or reversal
+description: Fix an entry, or log a provider restoring what it took away.
+title: "[correction] "
+body:
+  - type: markdown
+    attributes:
+      value: A reversal is a new event, never an edit or a deletion of the old one.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - correction
+        - reversal
+    validations:
+      required: true
+  - type: input
+    id: event
+    attributes:
+      label: Event this corrects or reverses
+      description: Link to the entry, issue or pull request. Required for a reversal.
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: The company or service the change is from.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: When the correction or reversal took effect, as YYYY-MM-DD.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - rate-limit
+        - pricing-tier
+        - model-feature
+        - policy-tos
+    validations:
+      required: true
+  - type: textarea
+    id: what-changed
+    attributes:
+      label: What changed
+      description: What the entry says now, what it should say, and what the source shows.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: At least one accepted source for the correction or reversal.
+      placeholder: |
+        - https://
+    validations:
+      required: true

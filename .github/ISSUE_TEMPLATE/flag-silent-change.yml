@@ -1,0 +1,55 @@
+name: Flag a silent change
+description: A change nobody announced - rate limit, pricing, model or policy.
+title: "[silent] "
+body:
+  - type: markdown
+    attributes:
+      value: For changes with no official notice. A silent change needs a verified community confirmation before it can be logged.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: The company or service the change is from.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: When you first saw the change, as YYYY-MM-DD. Say if the exact date is unknown.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - rate-limit
+        - pricing-tier
+        - model-feature
+        - policy-tos
+    validations:
+      required: true
+  - type: textarea
+    id: what-changed
+    attributes:
+      label: What changed
+      description: The old state, the new state, and who it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: What you have. A trusted tech journalist report, an official post, or a community thread with independent confirmations. Screenshots and error messages help.
+      placeholder: |
+        - https://
+    validations:
+      required: true
+  - type: textarea
+    id: confirmation
+    attributes:
+      label: Community confirmation
+      description: Who else saw the same change, and where. Required for a silent change that had no official notice.
+    validations:
+      required: true

@@ -1,0 +1,48 @@
+name: Report a new reset
+description: A change with an official notice - rate limit, pricing, model or policy.
+title: "[reset] "
+body:
+  - type: markdown
+    attributes:
+      value: For changes the provider announced itself. Unannounced changes belong in "Flag a silent change".
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: The company or service the change is from, e.g. OpenAI, Anthropic, Google.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: When the change took effect or was announced, as YYYY-MM-DD.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - rate-limit
+        - pricing-tier
+        - model-feature
+        - policy-tos
+    validations:
+      required: true
+  - type: textarea
+    id: what-changed
+    attributes:
+      label: What changed
+      description: The old state, the new state, and who it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: At least one accepted source - an official blog, changelog or docs diff; an official post by a provider employee; a report from a trusted tech journalist.
+      placeholder: |
+        - https://
+    validations:
+      required: true
