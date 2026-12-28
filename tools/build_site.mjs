@@ -182,7 +182,9 @@ const html = `<!doctype html>
         overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
       }
 
-      .updated { margin: 12px 0 0; font-size: 0.72rem; color: #6b6562; }
+      .updated { margin: 0; font-size: 0.72rem; color: #6b6562; }
+      .pagetop { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 12px 0 0; }
+      .pagetop .back { flex: none; white-space: nowrap; font-size: 0.72rem; color: #176b60; }
       .filters { margin: 10px 0 4px; padding: 2px 8px 4px; background: #fffdfa; border: 1px solid #e6e1db; border-radius: 10px; }
       /* One row per group: the name at the row start, chips after it, wrapping
          only when they have to. The 40px height is the tap target. */
@@ -248,7 +250,10 @@ const html = `<!doctype html>
   <body>
     <main>
       <h1 class="sr-only">${esc(siteTitle)} - ${esc(description)}</h1>
-      <p class="updated" title="${esc(builtTitle)}">Log last checked <time datetime="${esc(swept)}">${esc(sweptLabel)}</time></p>
+      <div class="pagetop">
+        <p class="updated" title="${esc(builtTitle)}">Log last checked <time datetime="${esc(swept)}">${esc(sweptLabel)}</time></p>
+        <a class="back" href="patterns/">Patterns &rarr;</a>
+      </div>
 
       <form class="filters" id="filters">
 ${checkGroup("direction-checks", "Direction", directions)}
@@ -621,7 +626,9 @@ const patternsHtml = `<!doctype html>
         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
       main { max-width: 780px; margin: 0 auto; padding: 8px 20px 64px; }
-      h1 { font-size: 1.15rem; margin: 18px 0 6px; }
+      h1 { font-size: 1.15rem; margin: 2px 0 6px; }
+      .topbar { display: flex; justify-content: flex-end; margin: 0; line-height: 1.2; }
+      .back { white-space: nowrap; font-size: 0.78rem; }
       h2.section { font-size: 1.15rem; margin: 34px 0 6px; }
       p { margin: 0 0 10px; }
       .lede { color: #6b6562; font-size: 0.9rem; }
@@ -642,6 +649,7 @@ const patternsHtml = `<!doctype html>
   </head>
   <body>
     <main>
+      <p class="topbar"><a class="back" href="${esc(baseUrl)}">The ayak log &rarr;</a></p>
       <h1>How each change was found</h1>
       <p class="lede">
         Every source in the log carries its kind, so this is read off the entries
