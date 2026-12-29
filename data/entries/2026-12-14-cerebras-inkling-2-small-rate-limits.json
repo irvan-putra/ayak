@@ -37,8 +37,11 @@
     "rate-limits"
   ],
   "found_on": "2026-12-28",
-  "models": [],
+  "models": [
+    "inkling-2-small"
+  ],
   "estimated": [
-    "found_on"
+    "found_on",
+    "models"
   ]
 }

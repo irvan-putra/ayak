@@ -1,0 +1,10 @@
+{
+  "note": "One line per full read of the pages in data/watchlist.json. A sweep is a person opening each page, not tools/check_watchlist.mjs proving the URL answers. The record starts on 28 December 2026, so a quiet month before that date cannot be told apart from a month nobody looked.",
+  "sweeps": [
+    {
+      "date": "2026-12-28",
+      "pages": 28,
+      "read_by": "instinct"
+    }
+  ]
+}

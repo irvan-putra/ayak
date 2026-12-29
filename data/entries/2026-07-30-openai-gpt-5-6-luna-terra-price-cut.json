@@ -38,8 +38,12 @@
     "api"
   ],
   "found_on": "2026-12-28",
-  "models": [],
+  "models": [
+    "gpt-5.6-luna",
+    "gpt-5.6-terra"
+  ],
   "estimated": [
-    "found_on"
+    "found_on",
+    "models"
   ]
 }

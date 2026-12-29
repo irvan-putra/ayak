@@ -38,6 +38,10 @@
     "zdr"
   ],
   "found_on": "2026-12-21",
-  "models": [],
-  "estimated": []
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "estimated": [
+    "models"
+  ]
 }

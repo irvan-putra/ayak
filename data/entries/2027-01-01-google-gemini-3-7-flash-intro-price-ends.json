@@ -29,6 +29,10 @@
     "gemini-3.7-flash"
   ],
   "found_on": "2026-08-13",
-  "models": [],
-  "estimated": []
+  "models": [
+    "gemini-3.7-flash"
+  ],
+  "estimated": [
+    "models"
+  ]
 }

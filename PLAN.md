@@ -214,6 +214,25 @@ Every view that prints an estimated value prints the mark beside it. The
 validator fails an entry whose `estimated` names a field the entry does not
 carry, or carries a value the list does not mark.
 
+## The patterns page
+
+`tools/patterns.mjs` builds `patterns/index.html` from the entries, the watchlist
+and `data/sweeps.json`: how each change was found, entries per month, quiet
+months against sweeps, breaks per provider per quarter, the trend arrow, share
+of the log, churn against attention, notice runway, direction by provider and by
+quarter, severity by direction, net reset, the four categories over time, who
+breaks what, the silent entries and their share, how late a silent change is
+caught, sources per entry, corrections, and the model ids the log names.
+
+Three rules hold across every figure: a number that rests on an estimate says so
+where it is printed; a count too small to read as a trend says that instead of
+drawing one; and an empty month or quarter is drawn rather than skipped, because
+a gap is what the reader is looking for.
+
+`data/sweeps.json` is the record the quiet-month idea needs: one line per full
+read of the watched pages, starting 28 December 2026. Every month before that
+reads "before the sweep log: cannot say" rather than being guessed.
+
 ## Whether the log is still current
 
 A log that only grows when someone remembers is the thing this exists to avoid,

@@ -37,8 +37,12 @@
     "gemini-4-argon"
   ],
   "found_on": "2026-12-28",
-  "models": [],
+  "models": [
+    "gemini-4-carbon",
+    "gemini-4-argon"
+  ],
   "estimated": [
-    "found_on"
+    "found_on",
+    "models"
   ]
 }

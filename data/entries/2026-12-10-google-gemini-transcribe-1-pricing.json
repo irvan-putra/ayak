@@ -38,8 +38,11 @@
     "transcription"
   ],
   "found_on": "2026-12-28",
-  "models": [],
+  "models": [
+    "gemini-transcribe-1"
+  ],
   "estimated": [
-    "found_on"
+    "found_on",
+    "models"
   ]
 }

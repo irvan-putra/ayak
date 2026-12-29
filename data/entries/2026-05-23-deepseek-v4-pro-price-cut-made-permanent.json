@@ -37,8 +37,11 @@
     "api"
   ],
   "found_on": "2026-12-28",
-  "models": [],
+  "models": [
+    "deepseek-v4-pro"
+  ],
   "estimated": [
-    "found_on"
+    "found_on",
+    "models"
   ]
 }
