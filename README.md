@@ -87,6 +87,11 @@ Open an issue with one of the templates:
 
 Or send a pull request that adds the entry directly.
 
+## Roadmap
+
+Nothing open. The two items it had, the stale push-guard copies and the weekly sweep firing on the hour, are fixed; the issue list is empty.
+
+
 ---
 
 Built with AI assistance (Instinct). Not everything has been reviewed by Irvan.
