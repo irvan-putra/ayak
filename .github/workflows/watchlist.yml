@@ -6,7 +6,10 @@ name: watchlist
 
 on:
   schedule:
-    - cron: "0 1 * * 1" # Mondays 01:00 UTC, 08:00 in Jakarta
+    # Seven minutes past, not on the hour: the hour boundary is when GitHub's
+    # scheduler is busiest, so a job placed there is the one most likely to be
+    # delayed or skipped (ayak #8).
+    - cron: "7 1 * * 1" # Mondays 01:07 UTC, 08:07 in Jakarta
   workflow_dispatch:
 
 permissions:
